@@ -66,7 +66,7 @@ jobs:
         run: |
           git config user.name 'github-actions'
           git config user.email 'actions@github.com'
-          if [ "${{ steps.run.outcome }}" = "success" ]; then git add docs/data; else git add docs/data/status.json; fi
+          if [ "${{ steps.run.outcome }}" = "success" ]; then git add docs/data; else git add docs/data/status.json; git add docs/data/held 2>/dev/null || true; fi
           git diff --cached --quiet || git commit -m "Daily run $(date -u +%F): ${{ steps.run.outcome }}"
           git restore .        # discard other tracked files the run rewrote (e.g. registry/workbook_history_prefix.csv)
           git pull --rebase origin main && git push origin HEAD:main
