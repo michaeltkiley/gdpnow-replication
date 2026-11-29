@@ -1,8 +1,9 @@
 """Daily MIDAS tracker: nowcast of the current (and, after quarter-end, the next) quarter as of a date, appended to
 docs/data/midas_daily.json.  Spec = the final model (per-capita, trade balance dropped).
-Usage: python live.py                       # today (downloads today's ALFRED vintages)
+Usage: python live.py                       # today, US Central date (downloads today's ALFRED vintages)
        python live.py 2026-04-01 2026-10-31 # backfill weekdays (downloads missing vintages)  [--force]"""
 import os, sys, json, datetime as dt
+from zoneinfo import ZoneInfo
 os.environ.setdefault('MIDAS_SPEC', 'nominal_notrade_pc')
 import numpy as np, pandas as pd
 import nowcast as N
@@ -11,6 +12,13 @@ import fetch_vintages as F
 
 ROOT = HERE.parent
 OUTJ = ROOT / 'docs' / 'data' / 'midas_daily.json'
+
+
+def today():
+    """The run's date on the replication's calendar (US Central, as gdpnow/clock.py), not the runner's UTC date. The scheduled runs fire
+    after 00:00 UTC, when UTC is already the next day; stamping the record with it paired every record dated D with the replication
+    as of D-1 and made the Blend tab lag a day."""
+    return dt.datetime.now(ZoneInfo('America/Chicago')).date()
 
 
 def gdpnow_lookup():
@@ -61,7 +69,7 @@ def main(dates, force=False):
     todo = [d for d in dates if force or d.isoformat() not in db]
     if not todo:
         print('nothing to do'); return
-    new = F.fetch_dates(todo, 16, refresh_current=(dt.date.today() in todo))
+    new = F.fetch_dates(todo, 16, refresh_current=(today() in todo))
     print(len(todo), 'dates;', new, 'new vintage files', flush=True)
     gnow, repl = gdpnow_lookup()
     for d in todo:
@@ -80,5 +88,5 @@ if __name__ == '__main__':
         a, b = (dt.date.fromisoformat(x) for x in args)
         dates = [a + dt.timedelta(i) for i in range((b - a).days + 1) if (a + dt.timedelta(i)).weekday() < 5]
     else:
-        dates = [dt.date.today()]
+        dates = [today()]
     main(dates, force='--force' in sys.argv)
