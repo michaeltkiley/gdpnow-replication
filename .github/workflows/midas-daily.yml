@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: 'Run for this date only, YYYY-MM-DD (default today, UTC)'
+        description: 'Run for this date only, YYYY-MM-DD (default today, US Central, matching the replication's as-of date)'
         required: false
 
 # Share the daily-nowcast queue so the two jobs never race for the commit.
