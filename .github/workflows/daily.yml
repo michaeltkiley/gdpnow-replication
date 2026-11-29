@@ -16,6 +16,9 @@ on:
         description: 'Backdated recompute of an earlier as-of date only: skip the freshness check, whose baseline comes from a later date'
         type: boolean
         default: false
+      max_jump:
+        description: 'Largest day-to-day nowcast change (pp) published without review (default 1.0). Raise it once to release a reviewed hold.'
+        required: false
 
 # One run at a time, ever: later triggers queue behind the current run instead of racing it for the commit.
 concurrency:
@@ -55,7 +58,7 @@ jobs:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
           BLS_CONTACT: ${{ secrets.BLS_CONTACT }}
         run: |
-          python scripts/daily.py ${{ inputs.asof && format('--asof {0}', inputs.asof) || '' }} ${{ inputs.force && '--force' || '' }} ${{ inputs.skip_freshness && '--skip-freshness' || '' }}
+          python scripts/daily.py ${{ inputs.asof && format('--asof {0}', inputs.asof) || '' }} ${{ inputs.force && '--force' || '' }} ${{ inputs.skip_freshness && '--skip-freshness' || '' }} ${{ inputs.max_jump && format('--max-jump {0}', inputs.max_jump) || '' }}
       - name: Save state
         uses: actions/cache/save@v4
         if: always()
