@@ -224,6 +224,11 @@ def main():
         write(False, f'run failed: {e}')
         raise
     if problems:
+        try:
+            from gdpnow import hold_diag
+            hold_diag.dump(asof)
+        except Exception as e:                   # never let the diagnostics mask the hold
+            print('held diagnostics failed:', e)
         write(False, 'held for review: ' + '; '.join(problems), held=True, **({'warnings': notes} if notes else {}))
         print('HELD:', problems)
         sys.exit(3)
