@@ -1,7 +1,7 @@
 {
- "asof": "2026-11-27",
+ "asof": "2026-11-29",
  "ok": false,
  "message": "held for review: nowcast moved -1.37 pp since 2026-11-25 (> 1.0)",
- "finished": "2026-11-28T03:59:55+00:00",
+ "finished": "2026-11-29T18:47:16+00:00",
  "held": true
 }

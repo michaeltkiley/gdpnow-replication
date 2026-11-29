@@ -1,0 +1,2345 @@
+{
+ "asof": "2026-11-29",
+ "previous": "2026-11-25",
+ "quarter": "2026Q4",
+ "layer1": {
+  "drivers": [
+   {
+    "component": "MM",
+    "what": "Monthly model",
+    "pp": -1.0589339637837631
+   },
+   {
+    "component": "MM",
+    "what": "Blend weight",
+    "pp": -0.5321454834928997
+   },
+   {
+    "component": "FNE",
+    "what": "Monthly-indicator model",
+    "pp": 0.2991601474151412
+   },
+   {
+    "component": "V",
+    "what": "Blend weight",
+    "pp": -0.25026567924030596
+   },
+   {
+    "component": "V",
+    "what": "Monthly inventory model",
+    "pp": 0.22939670444103763
+   },
+   {
+    "component": "FNE",
+    "what": "NetComputersShipments (indicator data)",
+    "pp": 0.20237217441963537,
+    "via": "FNENPZ_USNAqtr"
+   },
+   {
+    "component": "XM",
+    "what": "Blend weight",
+    "pp": -0.1643302692580081
+   },
+   {
+    "component": "FNE",
+    "what": "NetCoreCapGoodsShipments (indicator data)",
+    "pp": 0.12936518215468815,
+    "via": "HerzonCoreEQty"
+   },
+   {
+    "component": "XM",
+    "what": "Monthly model",
+    "pp": 0.11938650443465261
+   },
+   {
+    "component": "MM",
+    "what": "aggregation weights and prices",
+    "pp": -0.016261058347566193
+   },
+   {
+    "component": "FNE",
+    "what": "Blend weight",
+    "pp": 0.01375085760945352
+   },
+   {
+    "component": "FNE",
+    "what": "NondefenseAircraftNetShipments (indicator data)",
+    "pp": 0.008211538356149677,
+    "via": "FNETPZ_USNAqtr"
+   },
+   {
+    "component": "CS",
+    "what": "aggregation weights and prices",
+    "pp": -0.004008844625152553
+   },
+   {
+    "component": "FNE",
+    "what": "Aircraft (constant/other)",
+    "pp": -0.0036542885560665746,
+    "via": "FNETPZ_USNAqtr"
+   },
+   {
+    "component": "CTG",
+    "what": "aggregation weights and prices",
+    "pp": -0.0031501778530118887
+   },
+   {
+    "component": "XM",
+    "what": "aggregation weights and prices",
+    "pp": -0.0028743131932609245
+   },
+   {
+    "component": "FNP",
+    "what": "aggregation weights and prices",
+    "pp": -0.0024294561518249744
+   },
+   {
+    "component": "FR",
+    "what": "aggregation weights and prices",
+    "pp": 0.002022458444069672
+   },
+   {
+    "component": "FNE",
+    "what": "NondefenseAircraftNetShipments (coefficient)",
+    "pp": -0.0015763246790502757,
+    "via": "FNETPZ_USNAqtr"
+   },
+   {
+    "component": "MS",
+    "what": "aggregation weights and prices",
+    "pp": 0.0010757513053902485
+   },
+   {
+    "component": "FNS",
+    "what": "aggregation weights and prices",
+    "pp": -0.0009003690401118173
+   },
+   {
+    "component": "FNE",
+    "what": "aggregation weights and prices",
+    "pp": 0.0008539286419037007
+   },
+   {
+    "component": "FNS",
+    "what": "CPVD@USECON (indicator data)",
+    "pp": 0.0008493096492836486,
+    "via": "NResStructExMineWellQuant"
+   },
+   {
+    "component": "GF",
+    "what": "aggregation weights and prices",
+    "pp": -0.0008249369266722934
+   },
+   {
+    "component": "XS",
+    "what": "aggregation weights and prices",
+    "pp": -0.0007736400900387074
+   },
+   {
+    "component": "XS",
+    "what": "Monthly model",
+    "pp": 0.0006927581250523767
+   },
+   {
+    "component": "CTG",
+    "what": "core_retail",
+    "pp": -0.0006660660048972149
+   },
+   {
+    "component": "FNS",
+    "what": "Monthly-indicator model",
+    "pp": 0.0006399170457237412
+   },
+   {
+    "component": "GS",
+    "what": "aggregation weights and prices",
+    "pp": -0.0006058901387779772
+   },
+   {
+    "component": "CS",
+    "what": "other_services",
+    "pp": -0.0004790326768181251
+   },
+   {
+    "component": "MS",
+    "what": "Monthly model",
+    "pp": -0.000338052320206915
+   },
+   {
+    "component": "FNE",
+    "what": "MonthlyRealBusTruckSales (indicator data)",
+    "pp": 0.000267977025953717,
+    "via": "TIZ_USNAqtr"
+   },
+   {
+    "component": "FNE",
+    "what": "NetComputersShipments (coefficient)",
+    "pp": -0.000255304286134352,
+    "via": "FNENPZ_USNAqtr"
+   },
+   {
+    "component": "CTG",
+    "what": "new_mv",
+    "pp": 0.00023617580148422025
+   },
+   {
+    "component": "FR",
+    "what": "Monthly-indicator model",
+    "pp": -0.00019204827581131582
+   },
+   {
+    "component": "FNE",
+    "what": "Core equipment (constant/other)",
+    "pp": -0.00018679068706639365,
+    "via": "HerzonCoreEQty"
+   },
+   {
+    "component": "FR",
+    "what": "valTotalHomeSales (indicator data)",
+    "pp": -0.00017615493112188837,
+    "via": "FRSBKZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "Monthly-indicator model",
+    "pp": 0.00011941001962395568
+   },
+   {
+    "component": "GS",
+    "what": "CPGS@USECON (indicator data)",
+    "pp": 0.00011688154128060916,
+    "via": "GSISZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "SplicedNewHousingConstruction (indicator data)",
+    "pp": -0.0001051742990186263,
+    "via": "FRSPZ_USNAqtr"
+   },
+   {
+    "component": "CS",
+    "what": "food_services",
+    "pp": -9.791284453360904e-05
+   },
+   {
+    "component": "CS",
+    "what": "travel_out",
+    "pp": -6.581694577888329e-05
+   },
+   {
+    "component": "FR",
+    "what": "LPD61DA@LABOR (indicator data)",
+    "pp": 5.9578998080843685e-05,
+    "via": "FRSINZ_USNAqtr"
+   },
+   {
+    "component": "FNE",
+    "what": "MonthlyRealBusAutoSales (indicator data)",
+    "pp": 5.900545440772029e-05,
+    "via": "AINZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "MobileHomeVal (indicator data)",
+    "pp": 5.312997219813543e-05,
+    "via": "FRSHMZ_USNAqtr"
+   },
+   {
+    "component": "FNE",
+    "what": "NetCoreCapGoodsShipments (coefficient)",
+    "pp": -4.02737997743706e-05,
+    "via": "HerzonCoreEQty"
+   },
+   {
+    "component": "CTG",
+    "what": "used_mv",
+    "pp": 3.6583153267992765e-05
+   },
+   {
+    "component": "FNE",
+    "what": "Computers and peripherals (constant/other)",
+    "pp": 3.403197468872901e-05,
+    "via": "FNENPZ_USNAqtr"
+   },
+   {
+    "component": "CS",
+    "what": "travel_in",
+    "pp": -2.8041905326151822e-05
+   },
+   {
+    "component": "CTG",
+    "what": "gasoline",
+    "pp": 2.2752431891230307e-05
+   },
+   {
+    "component": "FNP",
+    "what": "LAPTSVA@USECON (indicator data)",
+    "pp": 1.986655354921256e-05,
+    "via": "FNPRZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "SplicedBuildingMaterials (indicator data)",
+    "pp": -1.2953733528433101e-05,
+    "via": "FRSINZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "SplicedNewHousingConstruction (coefficient)",
+    "pp": -9.912324370359734e-06,
+    "via": "FRSPZ_USNAqtr"
+   },
+   {
+    "component": "FNP",
+    "what": "Blend weight",
+    "pp": -9.545319764817787e-06
+   },
+   {
+    "component": "FNP",
+    "what": "Monthly-indicator model",
+    "pp": 9.44471777300462e-06
+   },
+   {
+    "component": "FNS",
+    "what": "IPB31@IP (indicator data)",
+    "pp": 8.004381061441519e-06,
+    "via": "FNSMPZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Monthly-indicator model",
+    "pp": -6.9197281259712455e-06
+   },
+   {
+    "component": "GF",
+    "what": "saFTOD@USECON (indicator data)",
+    "pp": -6.6280021062850195e-06,
+    "via": "NatDefenseTreasCatsQty"
+   },
+   {
+    "component": "FNE",
+    "what": "MonthlyRealBusAutoSales (coefficient)",
+    "pp": 4.950000489848144e-06,
+    "via": "AINZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "NonDefenseEmployment (indicator data)",
+    "pp": 4.925536853532467e-06,
+    "via": "GGNESZ_USNAqtr"
+   },
+   {
+    "component": "CS",
+    "what": "electricity_gas",
+    "pp": -4.074713618730608e-06
+   },
+   {
+    "component": "GF",
+    "what": "LAFGDA@LABOR (indicator data)",
+    "pp": -3.6847490680923014e-06,
+    "via": "GFDESVZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "CPGF@USECON (indicator data)",
+    "pp": -3.6633994193495426e-06,
+    "via": "GFNISZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "saFTO@USECON (indicator data)",
+    "pp": -3.654390911515375e-06,
+    "via": "GFNEDZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "StateLocalEmp (indicator data)",
+    "pp": 3.5909325823366075e-06,
+    "via": "GGSESZ_USNAqtr"
+   },
+   {
+    "component": "FNE",
+    "what": "New trucks (constant/other)",
+    "pp": 3.421601990135078e-06,
+    "via": "TIZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "valTotalHomeSales (coefficient)",
+    "pp": -3.2141290941274125e-06,
+    "via": "FRSBKZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "saFTOD@USECON (coefficient)",
+    "pp": -2.746920834351284e-06,
+    "via": "NatDefenseTreasCatsQty"
+   },
+   {
+    "component": "FR",
+    "what": "Permanent-site (constant/other)",
+    "pp": 2.3222552281740377e-06,
+    "via": "FRSPZ_USNAqtr"
+   },
+   {
+    "component": "FNS",
+    "what": "CPVD@USECON (coefficient)",
+    "pp": -1.938859590149687e-06,
+    "via": "NResStructExMineWellQuant"
+   },
+   {
+    "component": "GF",
+    "what": "Blend weight",
+    "pp": -1.8883880760420907e-06
+   },
+   {
+    "component": "XS",
+    "what": "Blend weight",
+    "pp": 1.172018018840521e-06
+   },
+   {
+    "component": "FNP",
+    "what": "LAPBSVA@USECON (coefficient)",
+    "pp": 1.0239413387688417e-06,
+    "via": "FNPSZ_USNAqtr"
+   },
+   {
+    "component": "FNP",
+    "what": "Software (constant/other)",
+    "pp": -9.893025471783487e-07,
+    "via": "FNPSZ_USNAqtr"
+   },
+   {
+    "component": "MS",
+    "what": "Blend weight",
+    "pp": -8.290721987930574e-07
+   },
+   {
+    "component": "GS",
+    "what": "IP@IP (indicator data)",
+    "pp": -7.710759246686545e-07,
+    "via": "GSIEZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Defense purchases tracked by Treasury outlays (constant/other)",
+    "pp": -7.484954953201261e-07,
+    "via": "NatDefenseTreasCatsQty"
+   },
+   {
+    "component": "FR",
+    "what": "RetSalesResEquip (indicator data)",
+    "pp": -6.749823472342919e-07,
+    "via": "FREZ_USNAqtr"
+   },
+   {
+    "component": "FNP",
+    "what": "LAPTSVA@USECON (coefficient)",
+    "pp": 5.631356656479851e-07,
+    "via": "FNPRZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "Brokers' commissions (constant/other)",
+    "pp": 4.890222356203866e-07,
+    "via": "FRSBKZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "Blend weight",
+    "pp": -4.869110864668405e-07
+   },
+   {
+    "component": "FNP",
+    "what": "Research and development (constant/other)",
+    "pp": -4.5436380433034876e-07,
+    "via": "FNPRZ_USNAqtr"
+   },
+   {
+    "component": "FNS",
+    "what": "Structures excl. mining and wells (constant/other)",
+    "pp": 4.363878308141585e-07,
+    "via": "NResStructExMineWellQuant"
+   },
+   {
+    "component": "FNE",
+    "what": "New autos (constant/other)",
+    "pp": 3.702487341299534e-07,
+    "via": "AINZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "saFTO@USECON (indicator data)",
+    "pp": 2.7912694885821784e-07,
+    "via": "GFNENZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "Compensation (constant/other)",
+    "pp": 2.5726609678875824e-07,
+    "via": "GGSESZ_USNAqtr"
+   },
+   {
+    "component": "FNP",
+    "what": "LAPBSVA@USECON (indicator data)",
+    "pp": -2.5506740316339474e-07,
+    "via": "FNPSZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "Improvements (constant/other)",
+    "pp": 2.3401155078309175e-07,
+    "via": "FRSINZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "Structures (constant/other)",
+    "pp": -1.9229406461635634e-07,
+    "via": "GSISZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "LPD61DA@LABOR (coefficient)",
+    "pp": 1.4663753797810604e-07,
+    "via": "FRSINZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "saFTO@USECON (coefficient)",
+    "pp": 1.2109518826915142e-07,
+    "via": "GFNENZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Nondefense compensation (constant/other)",
+    "pp": -9.870883705380763e-08,
+    "via": "GGNESZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "SplicedBuildingMaterials (coefficient)",
+    "pp": 7.980252169800302e-08,
+    "via": "FRSINZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "StateLocalEmp (coefficient)",
+    "pp": -6.502310350226165e-08,
+    "via": "GGSESZ_USNAqtr"
+   },
+   {
+    "component": "FNE",
+    "what": "MonthlyRealBusTruckSales (coefficient)",
+    "pp": 6.022952834260934e-08,
+    "via": "TIZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "Equipment (constant/other)",
+    "pp": 5.446262715866846e-08,
+    "via": "GSIEZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "Manufactured homes (constant/other)",
+    "pp": 2.9748973174702116e-08,
+    "via": "FRSHMZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "saFTO@USECON (coefficient)",
+    "pp": -2.811550617193985e-08,
+    "via": "GFNEDZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Nondefense intermediate nondurables (constant/other)",
+    "pp": -2.7102774168334423e-08,
+    "via": "GFNENZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "IP@IP (coefficient)",
+    "pp": 2.2524931178358655e-08,
+    "via": "GSIEZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Nondefense intermediate durables (constant/other)",
+    "pp": -2.223816040034846e-08,
+    "via": "GFNEDZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "Residential equipment (constant/other)",
+    "pp": 1.7739822562874157e-08,
+    "via": "FREZ_USNAqtr"
+   },
+   {
+    "component": "FNS",
+    "what": "IPB31@IP (coefficient)",
+    "pp": 1.648095549106251e-08,
+    "via": "FNSMPZ_USNAqtr"
+   },
+   {
+    "component": "FNS",
+    "what": "Petroleum and natural gas wells (constant/other)",
+    "pp": 1.5315907190246118e-08,
+    "via": "FNSMPZ_USNAqtr"
+   },
+   {
+    "component": "FNS",
+    "what": "Blend weight",
+    "pp": -1.3454044135747743e-08
+   },
+   {
+    "component": "GS",
+    "what": "CPGS@USECON (coefficient)",
+    "pp": -1.2775232195376825e-08,
+    "via": "GSISZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Defense compensation (DoD employment) (constant/other)",
+    "pp": 1.259621163167507e-08,
+    "via": "GFDESVZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "CPGF@USECON (coefficient)",
+    "pp": 8.475828020847483e-09,
+    "via": "GFNISZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "RetSalesResEquip (coefficient)",
+    "pp": 7.786421589010432e-09,
+    "via": "FREZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "LAFGDA@LABOR (coefficient)",
+    "pp": -5.4670014334606526e-09,
+    "via": "GFDESVZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "NonDefenseEmployment (coefficient)",
+    "pp": -4.4393812879640796e-09,
+    "via": "GGNESZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Nondefense structures (constant/other)",
+    "pp": 2.4475369780656714e-09,
+    "via": "GFNISZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "MobileHomeVal (coefficient)",
+    "pp": 1.4909888163290598e-10,
+    "via": "FRSHMZ_USNAqtr"
+   },
+   {
+    "component": "CTG",
+    "what": "bucket weights",
+    "pp": 5.1835773816299603e-17
+   },
+   {
+    "component": "CS",
+    "what": "bucket weights",
+    "pp": 3.2604791005688003e-18
+   },
+   {
+    "component": "FNE",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "FNE",
+    "what": "Used autos and light trucks (net) (constant/other)",
+    "pp": -0.0,
+    "via": "MVIUTZ_USNAqtr"
+   },
+   {
+    "component": "FNP",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "FNP",
+    "what": "Entertainment, literary, artistic originals (constant/other)",
+    "pp": 0.0,
+    "via": "FNPEZ_USNAqtr"
+   },
+   {
+    "component": "FNS",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "FNS",
+    "what": "Mining (constant/other)",
+    "pp": 0.0,
+    "via": "FNSMIZ_USNAqtr"
+   },
+   {
+    "component": "FR",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "FR",
+    "what": "Blend weight",
+    "pp": -0.0
+   },
+   {
+    "component": "FR",
+    "what": "Dormitories (constant/other)",
+    "pp": 0.0,
+    "via": "FRSHDZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "GF",
+    "what": "Defense compensation (other) (constant/other)",
+    "pp": 0.0,
+    "via": "GFDESLZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Defense consumption of fixed capital (constant/other)",
+    "pp": 0.0,
+    "via": "GFDSFZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Defense intermediate nondurables (constant/other)",
+    "pp": 0.0,
+    "via": "GFDENZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "(-) Defense own-account investment (constant/other)",
+    "pp": -0.0,
+    "via": "GDOAIZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "(-) Defense sales to other sectors (constant/other)",
+    "pp": -0.0,
+    "via": "GDOSSZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Defense IPP (constant/other)",
+    "pp": 0.0,
+    "via": "GFDIPZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Nondefense consumption of fixed capital (constant/other)",
+    "pp": 0.0,
+    "via": "GFNSFZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Nondefense intermediate services (constant/other)",
+    "pp": 0.0,
+    "via": "GFNESZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "(-) Nondefense own-account investment (constant/other)",
+    "pp": -0.0,
+    "via": "GNOAIZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "(-) Nondefense sales to other sectors (constant/other)",
+    "pp": -0.0,
+    "via": "GNOSSZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Nondefense equipment (constant/other)",
+    "pp": 0.0,
+    "via": "GFNIEZ_USNAqtr"
+   },
+   {
+    "component": "GF",
+    "what": "Nondefense IPP (constant/other)",
+    "pp": 0.0,
+    "via": "GFNIPZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "GS",
+    "what": "Consumption of fixed capital (constant/other)",
+    "pp": 0.0,
+    "via": "GSESFZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "Intermediate goods and services (constant/other)",
+    "pp": 0.0,
+    "via": "GSEPIZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "(-) Own-account investment (constant/other)",
+    "pp": -0.0,
+    "via": "GSOAIZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "(-) Sales to other sectors (constant/other)",
+    "pp": -0.0,
+    "via": "GSOSSZ_USNAqtr"
+   },
+   {
+    "component": "GS",
+    "what": "IPP (constant/other)",
+    "pp": 0.0,
+    "via": "GSIPZ_USNAqtr"
+   },
+   {
+    "component": "XM",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "XS",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "MM",
+    "what": "Quarterly BVAR",
+    "pp": -0.0
+   },
+   {
+    "component": "MS",
+    "what": "Quarterly BVAR",
+    "pp": -0.0
+   },
+   {
+    "component": "V",
+    "what": "Quarterly BVAR",
+    "pp": 0.0
+   },
+   {
+    "component": "V",
+    "what": "aggregation weights and prices",
+    "pp": 0.0
+   }
+  ],
+  "headline": {
+   "from_": 2.7941074478748718,
+   "to": 1.4221172027777618,
+   "delta": -1.37199024509711
+  },
+  "components": [
+   {
+    "id": "CTG",
+    "label": "PCE goods",
+    "g_from": 2.9750982749521038,
+    "g_to": 2.973300937068002,
+    "d_reported_growth": -0.0017973378841018572,
+    "c_from": 0.6239765200495915,
+    "c_to": 0.6204557875783259,
+    "d_contribution": -0.0035207324712656085,
+    "d_growth": -0.001745425447404081,
+    "k": 0.21230045591740085,
+    "parts": [
+     {
+      "name": "core_retail",
+      "d_growth": -0.003137374350040771,
+      "pp": -0.0006660660048972149
+     },
+     {
+      "name": "new_mv",
+      "d_growth": 0.0011124601709574685,
+      "pp": 0.00023617580148422025
+     },
+     {
+      "name": "used_mv",
+      "d_growth": 0.00017231782715636782,
+      "pp": 3.6583153267992765e-05
+     },
+     {
+      "name": "gasoline",
+      "d_growth": 0.00010717090452260984,
+      "pp": 2.2752431891230307e-05
+     },
+     {
+      "name": "bucket weights",
+      "d_growth": 2.441623292437356e-16,
+      "pp": 5.1835773816299603e-17
+     }
+    ],
+    "detail": null,
+    "other_pp": -0.0031501778530118887
+   },
+   {
+    "id": "CS",
+    "label": "PCE services",
+    "g_from": 1.7002674404006823,
+    "g_to": 1.6988067648077587,
+    "d_reported_growth": -0.0014606755929236215,
+    "c_from": 0.7942178891839081,
+    "c_to": 0.7895341654726801,
+    "d_contribution": -0.004683723711228049,
+    "d_growth": -0.0014362657240853949,
+    "k": 0.46988455879587004,
+    "parts": [
+     {
+      "name": "food_services",
+      "d_growth": -0.00020837638245555735,
+      "pp": -9.791284453360904e-05
+     },
+     {
+      "name": "electricity_gas",
+      "d_growth": -8.671733391649433e-06,
+      "pp": -4.074713618730608e-06
+     },
+     {
+      "name": "travel_out",
+      "d_growth": -0.00014007045889642835,
+      "pp": -6.581694577888329e-05
+     },
+     {
+      "name": "travel_in",
+      "d_growth": -5.967828650937634e-05,
+      "pp": -2.8041905326151822e-05
+     },
+     {
+      "name": "other_services",
+      "d_growth": -0.0010194688628323903,
+      "pp": -0.0004790326768181251
+     },
+     {
+      "name": "bucket weights",
+      "d_growth": 6.938893903907228e-18,
+      "pp": 3.2604791005688003e-18
+     }
+    ],
+    "detail": null,
+    "other_pp": -0.004008844625152553
+   },
+   {
+    "id": "FNE",
+    "label": "Equipment",
+    "g_from": 10.667024242686928,
+    "g_to": 16.23357522128883,
+    "d_reported_growth": 5.566550978601903,
+    "c_from": 0.6458243337575986,
+    "c_to": 0.9595892674240971,
+    "d_contribution": 0.3137649336664985,
+    "d_growth": 4.907583471452034,
+    "k": 0.06376070969446233,
+    "parts": [
+     {
+      "name": "Monthly-indicator model",
+      "d_growth": 4.691919974678755,
+      "pp": 0.2991601474151412
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": 0.21566349677327687,
+      "pp": 0.01375085760945352
+     }
+    ],
+    "detail": {
+     "subcomponents": [
+      {
+       "lhs": "HerzonCoreEQty",
+       "label": "Core equipment",
+       "kind": "bridge",
+       "share": 0.5894396939803481,
+       "sub_from": 5.763538785534556,
+       "sub_to": 9.199608215619312,
+       "d_sub": 3.436069430084756,
+       "contribution_to_bridge": 2.025355713364388,
+       "indicators": [
+        {
+         "name": "NetCoreCapGoodsShipments",
+         "kind": "indicator",
+         "d_ind": 6.810555930655842,
+         "ind_from": 6.062405129673601,
+         "ind_to": 12.872961060329443,
+         "coef": 0.505408241394226,
+         "data": 2.0289169109722693,
+         "coefficient": -0.0006316397663601981
+        }
+       ],
+       "constant": -0.0029295578415218498,
+       "other": 2.617638079539955e-16
+      },
+      {
+       "lhs": "FNENPZ_USNAqtr",
+       "label": "Computers and peripherals",
+       "kind": "bridge",
+       "share": 0.24973403349279968,
+       "sub_from": 27.57713135823026,
+       "sub_to": 40.27248519576623,
+       "d_sub": 12.695353837535968,
+       "contribution_to_bridge": 3.1704619204661504,
+       "indicators": [
+        {
+         "name": "NetComputersShipments",
+         "kind": "indicator",
+         "d_ind": 33.289162997110914,
+         "ind_from": 49.38800944132897,
+         "ind_to": 82.67717243843988,
+         "coef": 0.38178340630558305,
+         "data": 3.1739322756818615,
+         "coefficient": -0.004004100446148662
+        }
+       ],
+       "constant": 0.0005337452304379386,
+       "other": -4.4361675842594594e-16
+      },
+      {
+       "lhs": "TIZ_USNAqtr",
+       "label": "New trucks",
+       "kind": "bridge",
+       "share": 0.17686651060702657,
+       "sub_from": 5.151148584589036,
+       "sub_to": 5.175220201699863,
+       "d_sub": 0.024071617110827503,
+       "contribution_to_bridge": 0.004257462923060455,
+       "indicators": [
+        {
+         "name": "MonthlyRealBusTruckSales",
+         "kind": "indicator",
+         "d_ind": 0.020829386986248366,
+         "ind_from": 3.1812707999362098,
+         "ind_to": 3.202100186922458,
+         "coef": 1.1408336538710597,
+         "data": 0.004202855131911918,
+         "coefficient": 9.446182238438969e-07
+        }
+       ],
+       "constant": 5.366317292481014e-05,
+       "other": -1.1720313444049001e-16
+      },
+      {
+       "lhs": "AINZ_USNAqtr",
+       "label": "New autos",
+       "kind": "bridge",
+       "share": 0.023067788608944068,
+       "sub_from": -41.39313051971355,
+       "sub_to": -41.34939589137679,
+       "d_sub": 0.04373462833676456,
+       "contribution_to_bridge": 0.0010088611613632199,
+       "indicators": [
+        {
+         "name": "MonthlyRealBusAutoSales",
+         "kind": "indicator",
+         "d_ind": 0.03404880639179453,
+         "ind_from": -38.22657791674079,
+         "ind_to": -38.19252911034899,
+         "coef": 1.178232944893953,
+         "data": 0.0009254202892419335,
+         "coefficient": 7.76340243634091e-05
+        }
+       ],
+       "constant": 5.80684775802455e-06,
+       "other": -1.472597427348048e-16
+      },
+      {
+       "lhs": "MVIUTZ_USNAqtr",
+       "label": "Used autos and light trucks (net)",
+       "kind": "ar1",
+       "share": -0.0639886702647985,
+       "sub_from": 4.365825949589167,
+       "sub_to": 4.365825949589167,
+       "d_sub": 0.0,
+       "contribution_to_bridge": -0.0,
+       "indicators": [],
+       "constant": -0.0,
+       "other": -0.0
+      },
+      {
+       "lhs": "FNETPZ_USNAqtr",
+       "label": "Aircraft",
+       "kind": "bridge",
+       "share": 0.024880643575680005,
+       "sub_from": 8.903227383940902,
+       "sub_to": 10.782268636575795,
+       "d_sub": 1.8790412526348934,
+       "contribution_to_bridge": 0.04675175567080807,
+       "indicators": [
+        {
+         "name": "NondefenseAircraftNetShipments",
+         "kind": "indicator",
+         "d_ind": 4.9146928023981005,
+         "ind_from": 4.9321330341631064,
+         "ind_to": 9.846825836561207,
+         "coef": 1.0532061746161603,
+         "data": 0.12878680923563895,
+         "coefficient": -0.0247225083692439
+        }
+       ],
+       "constant": -0.05731254519558702,
+       "other": 2.209845069216954e-17
+      }
+     ],
+     "composition": 0.0
+    },
+    "other_pp": 0.0008539286419037007
+   },
+   {
+    "id": "FNP",
+    "label": "Intellectual property products",
+    "g_from": 8.432322174509554,
+    "g_to": 8.432320334967148,
+    "d_reported_growth": -1.8395424064010513e-06,
+    "c_from": 0.48128495936578963,
+    "c_to": 0.4788554026119728,
+    "d_contribution": -0.0024295567538168417,
+    "d_growth": -1.6964889102411007e-06,
+    "k": 0.05930011758982272,
+    "parts": [
+     {
+      "name": "Monthly-indicator model",
+      "d_growth": 0.00015926979838949852,
+      "pp": 9.44471777300462e-06
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": -0.00016096628729882968,
+      "pp": -9.545319764817787e-06
+     }
+    ],
+    "detail": {
+     "subcomponents": [
+      {
+       "lhs": "FNPSZ_USNAqtr",
+       "label": "Software",
+       "kind": "bridge",
+       "share": 0.4324217068445975,
+       "sub_from": 10.817938194795726,
+       "sub_to": 10.817929598627146,
+       "d_sub": -8.596168580510266e-06,
+       "contribution_to_bridge": -3.7171698899081503e-06,
+       "indicators": [
+        {
+         "name": "LAPBSVA@USECON",
+         "kind": "indicator",
+         "d_ind": -1.5134199411015459e-05,
+         "ind_from": 2.1755386105965684,
+         "ind_to": 2.1755234763971574,
+         "coef": 0.657252833973694,
+         "data": -4.301296751680814e-06,
+         "coefficient": 1.726710469364354e-05
+        }
+       ],
+       "constant": -1.6682977832292775e-05,
+       "other": 4.218965549293983e-16
+      },
+      {
+       "lhs": "FNPEZ_USNAqtr",
+       "label": "Entertainment, literary, artistic originals",
+       "kind": "ar1",
+       "share": 0.06215075416404517,
+       "sub_from": 4.047868579509741,
+       "sub_to": 4.047868579509741,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "FNPRZ_USNAqtr",
+       "label": "Research and development",
+       "kind": "bridge",
+       "share": 0.5054275389913573,
+       "sub_from": 3.9732518545072892,
+       "sub_to": 3.97391832266856,
+       "d_sub": 0.0006664681612709167,
+       "contribution_to_bridge": 0.0003368513625672544,
+       "indicators": [
+        {
+         "name": "LAPTSVA@USECON",
+         "kind": "indicator",
+         "d_ind": 0.000776092097771075,
+         "ind_from": 1.9961642541242541,
+         "ind_to": 1.9969403462220252,
+         "coef": 0.8540726502611728,
+         "data": 0.00033501710210136453,
+         "coefficient": 9.496366761752127e-06
+        }
+       ],
+       "constant": -7.662106295861202e-06,
+       "other": -9.863741444551768e-19
+      }
+     ],
+     "composition": 0.0
+    },
+    "other_pp": -0.0024294561518249744
+   },
+   {
+    "id": "FNS",
+    "label": "Nonresidential structures",
+    "g_from": 6.116988385049038,
+    "g_to": 6.139572545254146,
+    "d_reported_growth": 0.022584160205108006,
+    "c_from": 0.1789850908568324,
+    "c_to": 0.1787246254084002,
+    "d_contribution": -0.00026046544843219555,
+    "d_growth": 0.021280058615275266,
+    "k": 0.030070574675028657,
+    "parts": [
+     {
+      "name": "Monthly-indicator model",
+      "d_growth": 0.021280506030872236,
+      "pp": 0.0006399170457237412
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": -4.474155975116868e-07,
+      "pp": -1.3454044135747743e-08
+     }
+    ],
+    "detail": {
+     "subcomponents": [
+      {
+       "lhs": "NResStructExMineWellQuant",
+       "label": "Structures excl. mining and wells",
+       "kind": "bridge",
+       "share": 0.8810653629887254,
+       "sub_from": 5.709167855792277,
+       "sub_to": 5.741167653491013,
+       "d_sub": 0.03199979769873629,
+       "contribution_to_bridge": 0.028193913375002867,
+       "indicators": [
+        {
+         "name": "CPVD@USECON",
+         "kind": "indicator",
+         "d_ind": 0.03659200618902947,
+         "ind_from": 6.306242375878644,
+         "ind_to": 6.342834382067673,
+         "coef": 0.8760521933980139,
+         "data": 0.028243878225211842,
+         "coefficient": -6.44769716276744e-05
+        }
+       ],
+       "constant": 1.451212141875693e-05,
+       "other": -5.5022571685676487e-17
+      },
+      {
+       "lhs": "FNSMPZ_USNAqtr",
+       "label": "Petroleum and natural gas wells",
+       "kind": "bridge",
+       "share": 0.10243291239956855,
+       "sub_from": 9.629158792696964,
+       "sub_to": 9.631767757948554,
+       "d_sub": 0.002608965251589268,
+       "contribution_to_bridge": 0.00026724390906956183,
+       "indicators": [
+        {
+         "name": "IPB31@IP",
+         "kind": "indicator",
+         "d_ind": 0.0031592347006981214,
+         "ind_from": 13.221250650484356,
+         "ind_to": 13.224409885185054,
+         "coef": 0.8225543737098692,
+         "data": 0.00026618650118744,
+         "coefficient": 5.480758405574703e-07
+        }
+       ],
+       "constant": 5.093320414338523e-07,
+       "other": 1.305153453324463e-16
+      },
+      {
+       "lhs": "FNSMIZ_USNAqtr",
+       "label": "Mining",
+       "kind": "ar1",
+       "share": 0.016501724611706032,
+       "sub_from": 14.71938158761998,
+       "sub_to": 14.71938158761998,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      }
+     ],
+     "composition": 0.0
+    },
+    "other_pp": -0.0009003690401118173
+   },
+   {
+    "id": "FR",
+    "label": "Residential",
+    "g_from": -10.698512871354326,
+    "g_to": -10.70337620655043,
+    "d_reported_growth": -0.004863335196104046,
+    "c_from": -0.4000227926065817,
+    "c_to": -0.39819238243832333,
+    "d_contribution": 0.0018304101682583562,
+    "d_growth": -0.005446121655097613,
+    "k": 0.0352633099246979,
+    "parts": [
+     {
+      "name": "Monthly-indicator model",
+      "d_growth": -0.005446121655097613,
+      "pp": -0.00019204827581131582
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": -0.0,
+      "pp": -0.0
+     }
+    ],
+    "detail": {
+     "subcomponents": [
+      {
+       "lhs": "FRSPZ_USNAqtr",
+       "label": "Permanent-site",
+       "kind": "bridge",
+       "share": 0.4374298164397292,
+       "sub_from": -22.890278936997436,
+       "sub_to": -22.897589325105972,
+       "d_sub": -0.0073103881085359035,
+       "contribution_to_bridge": -0.00319778172842004,
+       "indicators": [
+        {
+         "name": "SplicedNewHousingConstruction",
+         "kind": "indicator",
+         "d_ind": -0.006701379997046786,
+         "ind_from": -22.473225923652848,
+         "ind_to": -22.479927303649895,
+         "coef": 1.0174519877813621,
+         "data": -0.002982541889664299,
+         "coefficient": -0.0002810945538443993
+        }
+       ],
+       "constant": 6.58547150869028e-05,
+       "other": 1.7555295417590626e-15
+      },
+      {
+       "lhs": "FRSHMZ_USNAqtr",
+       "label": "Manufactured homes",
+       "kind": "bridge",
+       "share": 0.0178828985704214,
+       "sub_from": -1.757050472469241,
+       "sub_to": -1.6727513749887764,
+       "d_sub": 0.08429909748046471,
+       "contribution_to_bridge": 0.0015075122098212165,
+       "indicators": [
+        {
+         "name": "MobileHomeVal",
+         "kind": "indicator",
+         "d_ind": 0.15953407296918543,
+         "ind_from": -1.0383649956288772,
+         "ind_to": -0.8788309226596918,
+         "coef": 0.5281109206079658,
+         "data": 0.0015066643577018271,
+         "coefficient": 4.228159011485173e-09
+        }
+       ],
+       "constant": 8.436239603775147e-07,
+       "other": 2.4817507174897667e-19
+      },
+      {
+       "lhs": "FRSHDZ_USNAqtr",
+       "label": "Dormitories",
+       "kind": "ar1",
+       "share": 0.0033934441546968836,
+       "sub_from": 17.873025063368388,
+       "sub_to": 17.873025063368388,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "FRSBKZ_USNAqtr",
+       "label": "Brokers' commissions",
+       "kind": "bridge",
+       "share": 0.15168228188945612,
+       "sub_from": -13.42130527728197,
+       "sub_to": -13.45474817886466,
+       "d_sub": -0.033442901582690254,
+       "contribution_to_bridge": -0.005072695625066961,
+       "indicators": [
+        {
+         "name": "valTotalHomeSales",
+         "kind": "indicator",
+         "d_ind": -0.04716396133702361,
+         "ind_from": -19.810228179035676,
+         "ind_to": -19.8573921403727,
+         "coef": 0.6982751754758858,
+         "data": -0.004995416808520066,
+         "coefficient": -9.114655150043882e-05
+        }
+       ],
+       "constant": 1.3867734953492386e-05,
+       "other": 5.157285579554076e-17
+      },
+      {
+       "lhs": "FRSINZ_USNAqtr",
+       "label": "Improvements",
+       "kind": "bridge",
+       "share": 0.3700476526200447,
+       "sub_from": 1.747065476770867,
+       "sub_to": 1.7506738250784228,
+       "d_sub": 0.003608348307555742,
+       "contribution_to_bridge": 0.0013352608210465133,
+       "indicators": [
+        {
+         "name": "SplicedBuildingMaterials",
+         "kind": "indicator",
+         "d_ind": -0.003881643620548214,
+         "ind_from": -2.1591187950542587,
+         "ind_to": -2.163000438674807,
+         "coef": 0.25573994740260536,
+         "data": -0.0003673430984242491,
+         "coefficient": 2.263046828797841e-06
+        },
+        {
+         "name": "LPD61DA@LABOR",
+         "kind": "indicator",
+         "d_ind": 0.026104948551387785,
+         "ind_from": 4.1143817871859705,
+         "ind_to": 4.140486735737358,
+         "coef": 0.17489992618736117,
+         "data": 0.001689546392782472,
+         "coefficient": 4.158360014735976e-06
+        }
+       ],
+       "constant": 6.636119844778793e-06,
+       "other": -2.2146597082938517e-17
+      },
+      {
+       "lhs": "FREZ_USNAqtr",
+       "label": "Residential equipment",
+       "kind": "bridge",
+       "share": 0.01956390632565172,
+       "sub_from": 2.9509843586987445,
+       "sub_to": 2.9500429652894073,
+       "d_sub": -0.0009413934093371878,
+       "contribution_to_bridge": -1.841733247585865e-05,
+       "indicators": [
+        {
+         "name": "RetSalesResEquip",
+         "kind": "indicator",
+         "d_ind": -0.0059551579533585475,
+         "ind_from": -3.1325901959511593,
+         "ind_to": -3.138545353904518,
+         "coef": 0.16429353758386192,
+         "data": -1.914120792051753e-05,
+         "coefficient": 2.2080801846558758e-07
+        }
+       ],
+       "constant": 5.030674261912179e-07,
+       "other": 2.0744582686281857e-18
+      }
+     ],
+     "composition": 0.0
+    },
+    "other_pp": 0.002022458444069672
+   },
+   {
+    "id": "GF",
+    "label": "Federal government",
+    "g_from": 2.6259740545049315,
+    "g_to": 2.625830313688504,
+    "d_reported_growth": -0.00014374081642731795,
+    "c_from": 0.1634207025852934,
+    "c_to": 0.1625869575424191,
+    "d_contribution": -0.0008337450428742843,
+    "d_growth": -0.000140062901646143,
+    "k": 0.06288686082088864,
+    "parts": [
+     {
+      "name": "Monthly-indicator model",
+      "d_growth": -0.0001100345610457435,
+      "pp": -6.9197281259712455e-06
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": -3.0028340600757726e-05,
+      "pp": -1.8883880760420907e-06
+     }
+    ],
+    "detail": {
+     "subcomponents": [
+      {
+       "lhs": "GFDESLZ_USNAqtr",
+       "label": "Defense compensation (other)",
+       "kind": "ar1",
+       "share": 0.11365713999670495,
+       "sub_from": 0.09203880792685931,
+       "sub_to": 0.09203880792685931,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "GFDESVZ_USNAqtr",
+       "label": "Defense compensation (DoD employment)",
+       "kind": "bridge",
+       "share": 0.05682030805388926,
+       "sub_from": -0.9883132983761713,
+       "sub_to": -0.989342506808275,
+       "d_sub": -0.0010292084321036343,
+       "contribution_to_bridge": -5.8479940163788876e-05,
+       "indicators": [
+        {
+         "name": "LAFGDA@LABOR",
+         "kind": "indicator",
+         "d_ind": -0.0031817466068028155,
+         "ind_from": -0.6157342863598566,
+         "ind_to": -0.6189160329666594,
+         "coef": 0.3240998484206541,
+         "data": -5.859330581927166e-05,
+         "coefficient": -8.693392168248795e-08
+        }
+       ],
+       "constant": 2.0029957716454135e-07,
+       "other": 7.269354769132036e-19
+      },
+      {
+       "lhs": "GFDSFZ_USNAqtr",
+       "label": "Defense consumption of fixed capital",
+       "kind": "ar1",
+       "share": 0.11465537728655388,
+       "sub_from": 2.178467292019878,
+       "sub_to": 2.178467292019878,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "NatDefenseTreasCatsQty",
+       "label": "Defense purchases tracked by Treasury outlays",
+       "kind": "bridge",
+       "share": 0.2618710777026157,
+       "sub_from": 10.324346621162615,
+       "sub_to": 10.323731897775138,
+       "d_sub": -0.0006147233874767011,
+       "contribution_to_bridge": -0.00016097827596752633,
+       "indicators": [
+        {
+         "name": "saFTOD@USECON",
+         "kind": "indicator",
+         "d_ind": -0.0007532224892194961,
+         "ind_from": 16.10806491424531,
+         "ind_to": 16.10731169175609,
+         "coef": 0.5343328903997637,
+         "data": -0.00010539565848520536,
+         "coefficient": -4.368036181953704e-05
+        }
+       ],
+       "constant": -1.1902255662513572e-05,
+       "other": -2.703497584094653e-16
+      },
+      {
+       "lhs": "GFDENZ_USNAqtr",
+       "label": "Defense intermediate nondurables",
+       "kind": "ar1",
+       "share": 0.01625659072319716,
+       "sub_from": 0.7348275820814448,
+       "sub_to": 0.7348275820814448,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "GDOAIZ_USNAqtr",
+       "label": "(-) Defense own-account investment",
+       "kind": "ar1",
+       "share": -0.01613606353338093,
+       "sub_from": 6.109762815311039,
+       "sub_to": 6.109762815311039,
+       "d_sub": 0.0,
+       "contribution_to_bridge": -0.0,
+       "indicators": [],
+       "constant": -0.0,
+       "other": -0.0
+      },
+      {
+       "lhs": "GDOSSZ_USNAqtr",
+       "label": "(-) Defense sales to other sectors",
+       "kind": "ar1",
+       "share": -0.002506771149484333,
+       "sub_from": 1.8447877309098086,
+       "sub_to": 1.8447877309098086,
+       "d_sub": 0.0,
+       "contribution_to_bridge": -0.0,
+       "indicators": [],
+       "constant": -0.0,
+       "other": -0.0
+      },
+      {
+       "lhs": "GFDIPZ_USNAqtr",
+       "label": "Defense IPP",
+       "kind": "ar1",
+       "share": 0.054218767541444585,
+       "sub_from": 14.27898325393386,
+       "sub_to": 14.27898325393386,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "GGNESZ_USNAqtr",
+       "label": "Nondefense compensation",
+       "kind": "bridge",
+       "share": 0.12284345024632744,
+       "sub_from": -0.35677606080822727,
+       "sub_to": -0.35615182268936,
+       "d_sub": 0.0006242381188672486,
+       "contribution_to_bridge": 7.668356429692989e-05,
+       "indicators": [
+        {
+         "name": "NonDefenseEmployment",
+         "kind": "indicator",
+         "d_ind": 0.000590700800720767,
+         "ind_from": -0.7036798677477353,
+         "ind_to": -0.7030891669470145,
+         "coef": 1.0793793156206095,
+         "data": 7.832378320745165e-05,
+         "coefficient": -7.059314505470569e-08
+        }
+       ],
+       "constant": -1.5696257654752483e-06,
+       "other": 8.191008841410016e-18
+      },
+      {
+       "lhs": "GFNSFZ_USNAqtr",
+       "label": "Nondefense consumption of fixed capital",
+       "kind": "ar1",
+       "share": 0.09199529360763636,
+       "sub_from": 3.6329455142005984,
+       "sub_to": 3.6329455142005984,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "GFNEDZ_USNAqtr",
+       "label": "Nondefense intermediate durables",
+       "kind": "bridge",
+       "share": 0.0047928997821276645,
+       "sub_from": 12.361795890467178,
+       "sub_to": 12.349504528545062,
+       "d_sub": -0.01229136192211655,
+       "contribution_to_bridge": -5.891126587856469e-05,
+       "indicators": [
+        {
+         "name": "saFTO@USECON",
+         "kind": "indicator",
+         "d_ind": -0.014899549580885463,
+         "ind_from": 9.679496335016594,
+         "ind_to": 9.664596785435709,
+         "coef": 0.8137361279573387,
+         "data": -5.811056338022082e-05,
+         "coefficient": -4.4708077021076143e-07
+        }
+       ],
+       "constant": -3.536217281279713e-07,
+       "other": -5.129957510127627e-18
+      },
+      {
+       "lhs": "GFNENZ_USNAqtr",
+       "label": "Nondefense intermediate nondurables",
+       "kind": "bridge",
+       "share": 0.02094500120770188,
+       "sub_from": 1.5771614846005575,
+       "sub_to": 1.5774447591003298,
+       "d_sub": 0.00028327449977227914,
+       "contribution_to_bridge": 5.933184739841533e-06,
+       "indicators": [
+        {
+         "name": "saFTO@USECON",
+         "kind": "indicator",
+         "d_ind": -0.014899549580885463,
+         "ind_from": 9.679496335016594,
+         "ind_to": 9.664596785435709,
+         "coef": -0.014222905439517097,
+         "data": 4.438557517654028e-06,
+         "coefficient": 1.9256039606436864e-06
+        }
+       ],
+       "constant": -4.309767384548703e-07,
+       "other": -1.3114225631488844e-18
+      },
+      {
+       "lhs": "GFNESZ_USNAqtr",
+       "label": "Nondefense intermediate services",
+       "kind": "ar1",
+       "share": 0.07218412277832668,
+       "sub_from": -1.245038436256971,
+       "sub_to": -1.245038436256971,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "GNOAIZ_USNAqtr",
+       "label": "(-) Nondefense own-account investment",
+       "kind": "ar1",
+       "share": -0.0145361622879171,
+       "sub_from": -2.0578840319219855,
+       "sub_to": -2.0578840319219855,
+       "d_sub": 0.0,
+       "contribution_to_bridge": -0.0,
+       "indicators": [],
+       "constant": -0.0,
+       "other": -0.0
+      },
+      {
+       "lhs": "GNOSSZ_USNAqtr",
+       "label": "(-) Nondefense sales to other sectors",
+       "kind": "ar1",
+       "share": -0.010502875399671563,
+       "sub_from": 118.67011102222394,
+       "sub_to": 118.67011102222394,
+       "d_sub": 0.0,
+       "contribution_to_bridge": -0.0,
+       "indicators": [],
+       "constant": -0.0,
+       "other": -0.0
+      },
+      {
+       "lhs": "GFNISZ_USNAqtr",
+       "label": "Nondefense structures",
+       "kind": "bridge",
+       "share": 0.013055816238803242,
+       "sub_from": 0.2208716568693211,
+       "sub_to": 0.2164230561018825,
+       "d_sub": -0.004448600767438582,
+       "contribution_to_bridge": -5.808011413947721e-05,
+       "indicators": [
+        {
+         "name": "CPGF@USECON",
+         "kind": "indicator",
+         "d_ind": -0.014753752128260134,
+         "ind_from": 1.9484174752493617,
+         "ind_to": 1.9336637231211016,
+         "coef": 0.30242510807359446,
+         "data": -5.825381282400886e-05,
+         "coefficient": 1.3477899691937134e-07
+        }
+       ],
+       "constant": 3.891968761185712e-08,
+       "other": 4.189922721585873e-19
+      },
+      {
+       "lhs": "GFNIEZ_USNAqtr",
+       "label": "Nondefense equipment",
+       "kind": "ar1",
+       "share": 0.013175857431886344,
+       "sub_from": 2.3136147658135493,
+       "sub_to": 2.3136147658135493,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "GFNIPZ_USNAqtr",
+       "label": "Nondefense IPP",
+       "kind": "ar1",
+       "share": 0.08721016977323878,
+       "sub_from": 7.136210086086175,
+       "sub_to": 7.136210086086175,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      }
+     ],
+     "composition": 0.0
+    },
+    "other_pp": -0.0008249369266722934
+   },
+   {
+    "id": "GS",
+    "label": "State and local government",
+    "g_from": 1.061093874454988,
+    "g_to": 1.062153694825696,
+    "d_reported_growth": 0.0010598203707079534,
+    "c_from": 0.11999906040657955,
+    "c_to": 0.11951209337633906,
+    "d_contribution": -0.0004869670302404955,
+    "d_growth": 0.0010486872573913786,
+    "k": 0.11340188192360061,
+    "parts": [
+     {
+      "name": "Monthly-indicator model",
+      "d_growth": 0.0010529809346938597,
+      "pp": 0.00011941001962395568
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": -4.293677302417917e-06,
+      "pp": -4.869110864668405e-07
+     }
+    ],
+    "detail": {
+     "subcomponents": [
+      {
+       "lhs": "GGSESZ_USNAqtr",
+       "label": "Compensation",
+       "kind": "bridge",
+       "share": 0.5138308508660114,
+       "sub_from": 0.3097526165585266,
+       "sub_to": 0.30981754217160024,
+       "d_sub": 6.492561307364086e-05,
+       "contribution_to_bridge": 3.336078300862632e-05,
+       "indicators": [
+        {
+         "name": "StateLocalEmp",
+         "kind": "indicator",
+         "d_ind": 6.235786697278423e-05,
+         "ind_from": 0.4225465020743727,
+         "ind_to": 0.4226088599413455,
+         "coef": 0.988269886996557,
+         "data": 3.166554665076754e-05,
+         "coefficient": -5.733864588426145e-07
+        }
+       ],
+       "constant": 2.2686228166898947e-06,
+       "other": 1.150404323709945e-17
+      },
+      {
+       "lhs": "GSESFZ_USNAqtr",
+       "label": "Consumption of fixed capital",
+       "kind": "ar1",
+       "share": 0.09526287563768464,
+       "sub_from": 2.3235283926927734,
+       "sub_to": 2.3235283926927734,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "GSEPIZ_USNAqtr",
+       "label": "Intermediate goods and services",
+       "kind": "ar1",
+       "share": 0.43774877448668575,
+       "sub_from": 1.8492876391398225,
+       "sub_to": 1.8492876391398225,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      },
+      {
+       "lhs": "GSOAIZ_USNAqtr",
+       "label": "(-) Own-account investment",
+       "kind": "ar1",
+       "share": -0.01920667045751599,
+       "sub_from": 2.659956046725976,
+       "sub_to": 2.659956046725976,
+       "d_sub": 0.0,
+       "contribution_to_bridge": -0.0,
+       "indicators": [],
+       "constant": -0.0,
+       "other": -0.0
+      },
+      {
+       "lhs": "GSOSSZ_USNAqtr",
+       "label": "(-) Sales to other sectors",
+       "kind": "ar1",
+       "share": -0.21317895054558586,
+       "sub_from": 2.743114875621456,
+       "sub_to": 2.743114875621456,
+       "d_sub": 0.0,
+       "contribution_to_bridge": -0.0,
+       "indicators": [],
+       "constant": -0.0,
+       "other": -0.0
+      },
+      {
+       "lhs": "GSISZ_USNAqtr",
+       "label": "Structures",
+       "kind": "bridge",
+       "share": 0.13998717219708465,
+       "sub_from": 0.8989986557870434,
+       "sub_to": 0.9063484433439993,
+       "d_sub": 0.007349787556955922,
+       "contribution_to_bridge": 0.0010288759763475788,
+       "indicators": [
+        {
+         "name": "CPGS@USECON",
+         "kind": "indicator",
+         "d_ind": 0.017709661181605593,
+         "ind_from": -0.13297276646672224,
+         "ind_to": -0.11526310528511664,
+         "coef": 0.4157451341412783,
+         "data": 0.0010306843175614388,
+         "coefficient": -1.126544990142541e-07
+        }
+       ],
+       "constant": -1.6956867148384682e-06,
+       "other": -7.285171018376716e-18
+      },
+      {
+       "lhs": "GSIEZ_USNAqtr",
+       "label": "Equipment",
+       "kind": "bridge",
+       "share": 0.02136017829568086,
+       "sub_from": 3.700773346683508,
+       "sub_to": 3.7004868037980096,
+       "d_sub": -0.00028654288549834206,
+       "contribution_to_bridge": -6.120607123603452e-06,
+       "indicators": [
+        {
+         "name": "IP@IP",
+         "kind": "indicator",
+         "d_ind": -0.0005609859638573411,
+         "ind_from": 0.746167551735287,
+         "ind_to": 0.7456065657714297,
+         "coef": 0.567440086351807,
+         "data": -6.799498487936312e-06,
+         "coefficient": 1.9862925373261274e-07
+        }
+       ],
+       "constant": 4.802621106020653e-07,
+       "other": -1.81796200945911e-18
+      },
+      {
+       "lhs": "GSIPZ_USNAqtr",
+       "label": "IPP",
+       "kind": "ar1",
+       "share": 0.02419576951995451,
+       "sub_from": 12.315822756639658,
+       "sub_to": 12.315822756639658,
+       "d_sub": 0.0,
+       "contribution_to_bridge": 0.0,
+       "indicators": [],
+       "constant": 0.0,
+       "other": 0.0
+      }
+     ],
+     "composition": 0.0
+    },
+    "other_pp": -0.0006058901387779772
+   },
+   {
+    "id": "XM",
+    "label": "Goods exports",
+    "g_from": 7.195593540909995,
+    "g_to": 6.550905760444681,
+    "d_reported_growth": -0.6446877804653139,
+    "c_from": 0.5191375565496467,
+    "c_to": 0.4713194785330303,
+    "d_contribution": -0.04781807801661636,
+    "d_growth": -0.6032283452625897,
+    "k": 0.07450539281901795,
+    "parts": [
+     {
+      "name": "Monthly model",
+      "d_growth": 1.6023874234802837,
+      "pp": 0.11938650443465261
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": -2.205615768742874,
+      "pp": -0.1643302692580081
+     }
+    ],
+    "detail": null,
+    "other_pp": -0.0028743131932609245
+   },
+   {
+    "id": "XS",
+    "label": "Services exports",
+    "g_from": 3.8477350820027567,
+    "g_to": 3.865499115233395,
+    "d_reported_growth": 0.017764033230638354,
+    "c_from": 0.15356228281500045,
+    "c_to": 0.15348257286803296,
+    "d_contribution": -7.970994696748779e-05,
+    "d_growth": 0.01710438272513226,
+    "k": 0.04057031196171704,
+    "parts": [
+     {
+      "name": "Monthly model",
+      "d_growth": 0.01707549416198912,
+      "pp": 0.0006927581250523767
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": 2.8888563143080113e-05,
+      "pp": 1.172018018840521e-06
+     }
+    ],
+    "detail": null,
+    "other_pp": -0.0007736400900387074
+   },
+   {
+    "id": "MM",
+    "label": "Goods imports",
+    "g_from": 8.610221203374735,
+    "g_to": 23.474677418498402,
+    "d_reported_growth": 14.864456215123667,
+    "c_from": -1.0163892567712236,
+    "c_to": -2.6237297623954525,
+    "d_contribution": -1.607340505624229,
+    "d_growth": 12.82705729326418,
+    "k": -0.12404087788024301,
+    "parts": [
+     {
+      "name": "Monthly model",
+      "d_growth": 8.536975728325025,
+      "pp": -1.0589339637837631
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": -0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": 4.290081564939156,
+      "pp": -0.5321454834928997
+     }
+    ],
+    "detail": null,
+    "other_pp": -0.016261058347566193
+   },
+   {
+    "id": "MS",
+    "label": "Services imports",
+    "g_from": 7.533301261387493,
+    "g_to": 7.545727264219448,
+    "d_reported_growth": 0.012426002831955607,
+    "c_from": -0.2135492220550151,
+    "c_to": -0.21281235214203054,
+    "d_contribution": 0.0007368699129845502,
+    "d_growth": 0.01155482515518802,
+    "k": -0.029328128107030976,
+    "parts": [
+     {
+      "name": "Monthly model",
+      "d_growth": 0.011526556313898262,
+      "pp": -0.000338052320206915
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": -0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": 2.8268841290089016e-05,
+      "pp": -8.290721987930574e-07
+     }
+    ],
+    "detail": null,
+    "other_pp": 0.0010757513053902485
+   },
+   {
+    "id": "V",
+    "label": "Change in private inventories",
+    "g_from": 0.0,
+    "g_to": 0.0,
+    "d_reported_growth": 0.0,
+    "c_from": 0.7436603237374514,
+    "c_to": 0.722791348938183,
+    "d_contribution": -0.020868974799268414,
+    "d_growth": -0.9902165965514271,
+    "k": 0.02107516160802358,
+    "parts": [
+     {
+      "name": "Monthly inventory model",
+      "d_growth": 10.884694917532846,
+      "pp": 0.22939670444103763
+     },
+     {
+      "name": "Quarterly BVAR",
+      "d_growth": 0.0,
+      "pp": 0.0
+     },
+     {
+      "name": "Blend weight",
+      "d_growth": -11.874911514084268,
+      "pp": -0.25026567924030596
+     }
+    ],
+    "detail": null,
+    "other_pp": 0.0
+   }
+  ],
+  "aggregation_remainder": 8.72635297355373e-14
+ },
+ "data_changes": [
+  {
+   "release": "Advance International Trade in Goods (Census)",
+   "series": 1,
+   "new_observations": 1,
+   "revised_values": 2,
+   "latest_period": "2026-10-31",
+   "examples": [
+    "FTDADV|CBG|EXP|1|US"
+   ]
+  },
+  {
+   "release": "Advance Retail Inventories (Census)",
+   "series": 1,
+   "new_observations": 1,
+   "revised_values": 4,
+   "latest_period": "2026-10-31",
+   "examples": [
+    "MRTSADV|4400A|IM|1|US"
+   ]
+  },
+  {
+   "release": "Advance Wholesale Inventories (Census)",
+   "series": 1,
+   "new_observations": 1,
+   "revised_values": 4,
+   "latest_period": "2026-10-31",
+   "examples": [
+    "MWTSADV|42|IM|1|US"
+   ]
+  }
+ ],
+ "layer2": {
+  "releases": [
+   {
+    "release": "Advance International Trade in Goods (Census)",
+    "series": 1,
+    "effect": -1.3548132801257884,
+    "data_effect": -0.6663635787397807,
+    "reestimation_effect": -0.6884497013860077,
+    "components": {
+     "CTG": -0.0034808336136719076,
+     "CS": -0.004626040881540505,
+     "FNE": 0.31380070080477174,
+     "FNP": -0.0023990063128948025,
+     "FNS": -0.0002586220982473131,
+     "FR": 0.0018050386718263534,
+     "GF": -0.0008231541445879731,
+     "GS": -0.0004811525564329122,
+     "XM": -0.04781927857374202,
+     "XS": -7.91880043932991e-05,
+     "MM": -1.6074725001277352,
+     "MS": 0.0007275707961463262,
+     "V": -0.003706814085197796
+    },
+    "drivers": [
+     {
+      "component": "MM",
+      "what": "Monthly model",
+      "pp": -1.0589631817091376
+     },
+     {
+      "component": "MM",
+      "what": "Blend weight",
+      "pp": -0.5321547601863473
+     },
+     {
+      "component": "FNE",
+      "what": "Monthly-indicator model",
+      "pp": 0.2991481212957026
+     },
+     {
+      "component": "FNE",
+      "what": "NetComputersShipments (indicator data)",
+      "pp": 0.20237827933588756,
+      "via": "FNENPZ_USNAqtr"
+     },
+     {
+      "component": "XM",
+      "what": "Blend weight",
+      "pp": -0.16434883198756994
+     },
+     {
+      "component": "FNE",
+      "what": "NetCoreCapGoodsShipments (indicator data)",
+      "pp": 0.12935250091595907,
+      "via": "HerzonCoreEQty"
+     },
+     {
+      "component": "XM",
+      "what": "Monthly model",
+      "pp": 0.11937264347026841
+     },
+     {
+      "component": "MM",
+      "what": "aggregation weights and prices",
+      "pp": -0.016354558232250627
+     }
+    ]
+   },
+   {
+    "release": "Advance Retail Inventories (Census)",
+    "series": 1,
+    "effect": -0.09008771120782022,
+    "data_effect": 0.06127416409485917,
+    "reestimation_effect": -0.1513618753026794,
+    "components": {
+     "CTG": -0.0002065029286308917,
+     "CS": -0.00027138685549288333,
+     "FNE": -0.0001824135380662506,
+     "FNP": -0.0001591454040702489,
+     "FNS": -4.794643444136493e-05,
+     "FR": 0.00013222661626460797,
+     "GF": -5.428440565688475e-05,
+     "GS": -3.7548728413952515e-05,
+     "XM": -0.00016196999468898188,
+     "XS": -3.9769936131306416e-05,
+     "MM": 0.0003213737865770394,
+     "MS": 6.552668941128825e-05,
+     "V": -0.08944587007448057
+    },
+    "drivers": [
+     {
+      "component": "V",
+      "what": "Blend weight",
+      "pp": -0.1513615451206475
+     },
+     {
+      "component": "V",
+      "what": "Monthly inventory model",
+      "pp": 0.061915675046167164
+     },
+     {
+      "component": "MM",
+      "what": "aggregation weights and prices",
+      "pp": 0.00033586458898408406
+     },
+     {
+      "component": "CS",
+      "what": "aggregation weights and prices",
+      "pp": -0.0002625802223448752
+     },
+     {
+      "component": "FNE",
+      "what": "aggregation weights and prices",
+      "pp": -0.00021311948003915703
+     },
+     {
+      "component": "CTG",
+      "what": "aggregation weights and prices",
+      "pp": -0.00020628332900325905
+     },
+     {
+      "component": "XM",
+      "what": "aggregation weights and prices",
+      "pp": -0.00017154177462204513
+     },
+     {
+      "component": "FNP",
+      "what": "aggregation weights and prices",
+      "pp": -0.0001591101396002073
+     }
+    ]
+   },
+   {
+    "release": "Advance Wholesale Inventories (Census)",
+    "series": 1,
+    "effect": 0.024222536566065322,
+    "data_effect": 0.06507842553062856,
+    "reestimation_effect": -0.040855888964563235,
+    "components": {
+     "CTG": 5.545186662159196e-05,
+     "CS": 7.058092789713477e-05,
+     "FNE": 5.739337270360689e-05,
+     "FNP": 4.277111322881222e-05,
+     "FNS": 1.5906105607338406e-05,
+     "FR": -3.5549414357238796e-05,
+     "GF": 1.452294986378777e-05,
+     "GS": 1.066412683269069e-05,
+     "XM": 4.613500333572329e-05,
+     "XS": 1.3646844741116437e-05,
+     "MM": -9.032517801155215e-05,
+     "MS": -1.897779337722838e-05,
+     "V": 0.024040316640891124
+    },
+    "drivers": [
+     {
+      "component": "V",
+      "what": "Monthly inventory model",
+      "pp": 0.0648962056054546
+     },
+     {
+      "component": "V",
+      "what": "Blend weight",
+      "pp": -0.040855888964563235
+     }
+    ]
+   }
+  ],
+  "total": -1.37199024509711,
+  "unarchived_inputs": 0.0,
+  "interaction": 0.0486882096704333,
+  "skipped": []
+ }
+}
