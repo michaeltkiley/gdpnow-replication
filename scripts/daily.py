@@ -158,12 +158,14 @@ def main():
     ap.add_argument('--max-jump', type=float, default=1.0, help='largest day-to-day nowcast change (pp) published without review')
     a = ap.parse_args()
     asof, vint = a.asof, a.asof.replace('-', '')
+    started = clock.started_at()
+    os.environ['GDPNOW_RUN_STARTED'] = started          # stage 09 records it (subprocesses inherit the environment)
     fl = ['--force'] if a.force else []
     status = ROOT / 'docs' / 'data' / 'status.json'
     status.parent.mkdir(parents=True, exist_ok=True)
 
     def write(ok, message, **extra):
-        status.write_text(json.dumps({'asof': asof, 'ok': ok, 'message': message,
+        status.write_text(json.dumps({'asof': asof, 'ok': ok, 'message': message, 'started': started,
                                       'finished': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), **extra}, indent=1))
     try:
         sh('01_ingest_workbook.py', '--date', vint, *fl)

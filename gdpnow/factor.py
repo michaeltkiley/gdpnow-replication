@@ -8,10 +8,20 @@ with the Stock-Watson (2002, App. A) EM treatment of missing values; (2) OLS for
 variances; (3) Kalman filter and smoother with the idiosyncratic AR(1) terms in the state; (4) AR(3)
 forecasts of f beyond the last month with data.
 """
+import os
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+
+
+def _ar_exclude():
+    from .config import load_toml
+    a, b = load_toml('spec.toml')['factor'].get('ar_exclude', ['1800-01', '1800-01'])
+    return pd.Timestamp(a).to_period('M').to_timestamp(how='end').normalize(), pd.Timestamp(b).to_period('M').to_timestamp(how='end').normalize()
+
+
+AR_EXCLUDE = _ar_exclude()
 
 
 @dataclass
@@ -103,8 +113,12 @@ def estimate(panel, forecast_to, n_lags=3, shrink=True):
     f0 = pca_em(z)
 
     # OLS: factor AR(n_lags), loadings, idiosyncratic AR(1).
-    F = np.column_stack([f0.shift(k).to_numpy() for k in range(1, n_lags + 1)])
-    rho, u = _ols(f0.to_numpy(), F)
+    # AR fit without the excluded months (spec factor.ar_exclude): an equation is dropped when its month or any of its lags is excluded.
+    f_ar = f0.copy()
+    lo, hi = AR_EXCLUDE
+    f_ar[(f_ar.index >= lo) & (f_ar.index <= hi)] = np.nan
+    F = np.column_stack([f_ar.shift(k).to_numpy() for k in range(1, n_lags + 1)])
+    rho, u = _ols(f_ar.to_numpy(), F)
     sigma_u = np.nanstd(u, ddof=n_lags)
     gamma, phi, sig_v = {}, {}, {}
     for c in z:
@@ -144,6 +158,7 @@ def estimate(panel, forecast_to, n_lags=3, shrink=True):
     f = pd.Series(a_s[:, 0], index=z.index)
     # The newest month is often reported by few series. Shrink its factor toward the filter's prediction by the weight those series earn in
     # pseudo real time (edge_weight); the smoother already carried the month back to earlier ones.
+    shrink = shrink and os.environ.get('GDPNOW_FACTOR_SHRINK', '1') != '0'   # GDPNOW_FACTOR_SHRINK=0: no shrink, as GDPNow (experiments)
     w_edge = edge_weight(panel.loc[:last_data], f) if shrink else 1.0
     f.iloc[-1] = a_p[-1][0] + w_edge * (f.iloc[-1] - a_p[-1][0])
 

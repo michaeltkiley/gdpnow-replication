@@ -1,13 +1,15 @@
 name: midas-daily
 
-# Daily MIDAS nowcast for docs/midas.html. Runs after the GDPNow replication (21:41 UTC) so its history.csv is current.
+# Daily MIDAS nowcast for docs/midas.html. Starts when a daily-nowcast run finishes, so the replication's history.csv for the same
+# data date is current whenever GitHub actually starts the replication.
 on:
-  schedule:
-    - cron: '17 22 * * 1-5'
+  workflow_run:
+    workflows: [daily-nowcast]
+    types: [completed]
   workflow_dispatch:
     inputs:
       date:
-        description: 'Run for this date only, YYYY-MM-DD (default today, US Central, matching the replication's as-of date)'
+        description: 'Run for this date only, YYYY-MM-DD (default the data date, gdpnow/clock.py, matching the replication)'
         required: false
 
 # Share the daily-nowcast queue so the two jobs never race for the commit.
@@ -43,6 +45,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/midas_daily.json docs/data/midas_static.json
           git diff --cached --quiet && { echo "no change"; exit 0; }
-          git commit -m "MIDAS daily run $(date -u +%F)"
+          git commit -m "MIDAS daily run $(cd midas && python -c 'import live; print(live.today())')"
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}

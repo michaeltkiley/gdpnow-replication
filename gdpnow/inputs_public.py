@@ -1,5 +1,7 @@
 """L3: assemble the Inputs bundle from public data only (decisions D2, D3, D5). Data fields come from
 public_nipa / public_monthly; parameter fields are placeholders that stage 04 replaces with estimates."""
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -55,6 +57,9 @@ def build(con, asof, last_price_month, ref_vintage='latest', ism='public', pseud
         panel['NAPMII_USECON'] = inv['NAPMII_USECON']
     panel['EMPIRE'], panel['DALLAS'] = reg['empire'], reg['dallas']
     panel['MICHIGAN'] = reg['michigan'].diff()
+    if os.environ.get('GDPNOW_FACTOR_EXTRA'):        # experiments: extra FRED series in the factor panel (PM.factor_extras)
+        for k, v in PM.factor_extras(cx, os.environ['GDPNOW_FACTOR_EXTRA']).items():
+            panel[k] = v
     panel = panel.loc['1967-02-28':]
     nipa = q['nipa']
     # Other-industries real inventories: BEA's industry detail is NAICS-basis from 1996Q4 and its earlier history does not match GDPNow's, so the AR(4)

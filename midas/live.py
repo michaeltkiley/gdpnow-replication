@@ -15,10 +15,11 @@ OUTJ = ROOT / 'docs' / 'data' / 'midas_daily.json'
 
 
 def today():
-    """The run's date on the replication's calendar (US Central, as gdpnow/clock.py), not the runner's UTC date. The scheduled runs fire
-    after 00:00 UTC, when UTC is already the next day; stamping the record with it paired every record dated D with the replication
-    as of D-1 and made the Blend tab lag a day."""
-    return dt.datetime.now(ZoneInfo('America/Chicago')).date()
+    """The run's data date on the replication's calendar (gdpnow/clock.py: the Eastern date from 08:30 ET, else the business day
+    before), not the runner's UTC date, so each record pairs with the replication's record of the same day."""
+    sys.path.insert(0, str(HERE.parent))
+    from gdpnow import clock
+    return clock.data_date()
 
 
 def gdpnow_lookup():
@@ -88,5 +89,5 @@ if __name__ == '__main__':
         a, b = (dt.date.fromisoformat(x) for x in args)
         dates = [a + dt.timedelta(i) for i in range((b - a).days + 1) if (a + dt.timedelta(i)).weekday() < 5]
     else:
-        dates = [today()]
-    main(dates, force='--force' in sys.argv)
+        dates = [today()]        # the current data date is always recomputed: a later run that day sees newer data and the replication's update
+    main(dates, force='--force' in sys.argv or len(args) != 2)

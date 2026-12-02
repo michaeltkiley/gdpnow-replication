@@ -114,8 +114,9 @@ Each item states what GDPNow does, what this implementation does, and the conseq
 **DD1. ISM manufacturing indexes.** GDPNow uses the ISM PMI composite, inventories and prices indexes (licensed;
 ISM publishes them behind a login).
 *Here:* stand-ins built from the regional Federal Reserve manufacturing surveys on FRED, averaged and rescaled to
-the ISM convention (50 + x/2): composite = Philadelphia current activity, New York general business conditions,
-Dallas general business activity; prices = the three districts' prices-paid indexes; inventories = New York,
+the ISM convention (50 + x/2): composite = the ISM-style index of each district (the equal-weighted average of its current
+new orders, shipments or production, employment, delivery time and inventories indexes, as the ISM PMI is built), averaged
+across Philadelphia, New York and Dallas; prices = the three districts' prices-paid indexes; inventories = New York,
 Philadelphia and Dallas (finished goods) inventory indexes (Dallas's materials index ended in December 2017 and is no longer used). Uses: the composite is a factor-panel
 input; the prices stand-in conditions the monthly price BVAR. **The ISM inventories stand-in is not used anywhere,
 and neither stand-in is used in the inventory models** (the core inventory BVAR runs on 14 instead of 16 variables
@@ -272,8 +273,33 @@ advance report; BOP gold from IDS-0182.
 Banbura–Giannone–Reichlin data-driven tightness rule is not implemented.
 
 **MD8. Dynamic factor at the ragged edge.** Same specification as GDPNow, estimated on the public panel (the
-ISM inventories stand-in is excluded, DD1). Its value for the latest month differs from GDPNow's factor (in L2,
-where the data are identical, this accounts for about +0.26 pp of the headline); the cause is not identified.
+ISM inventories stand-in is excluded, DD1), with three deliberate differences:
+* *Newest-month shrink.* When few series report the newest month, its factor is pulled toward the AR prediction by a
+  weight between 0 and 1 estimated in pseudo real time (`factor.edge_weight`; 1 when at least 90% of the usual series
+  report). GDPNow takes the newest month at full weight. `GDPNOW_FACTOR_SHRINK=0` turns the shrink off (experiments).
+* *AR fit without 2020.* The factor's AR(3) coefficients and innovation variance are estimated without 2020
+  (`factor.ar_exclude` in `spec.toml`): the COVID swings (-21.9 in April 2020) pulled the AR(1) term from about 0.44
+  to 0.19 and inflated the innovation variance, so the filter over-reacted to a few early series. AR(3) is now about
+  (0.26, 0.27, 0.21) against GDPNow's (0.19, -0.12, 0.05). The loadings use the full sample.
+* *No ISM gate.* GDPNow holds month-h data out of the factor until the month-h ISM release (WP fn 12); here they enter
+  when published (`ism_gate = false`, not read by the code).
+Much of GDPNow's newest-month reading comes from licensed series its factor uses but the workbook does not carry
+(ISM's component indexes, Conference Board confidence; 27 FA-AR targets outside the workbook panel), so the latest
+month differs most right after the ISM release (Dec 1, 2026: GDPNow's November factor 0.94, here about 0).
+
+**BOISM.** Haver's Philadelphia ISM-weighted index (`BOISM@SURVEYS`) is rebuilt as 50 + the average of the survey's
+current new orders, shipments, employment, delivery time and inventories indexes / 2 (correlation 0.995 with the
+workbook series; the headline general-activity index used before gave 0.84 and could move in the opposite direction).
+`tools/factor_research.py` screens further public series for the factor (opt-in through `GDPNOW_FACTOR_EXTRA`, not used
+in production): the Chicago Fed NFCI and other financial-conditions series improve the newest-month factor modestly
+(about 5% lower error, 2021-26), not enough to adopt. Tested and rejected (2026-12-02): every sub-index of the Philadelphia,
+New York and Dallas manufacturing surveys, the Dallas services and retail surveys, the Richmond manufacturing and services
+surveys (bank website), Treasury yields, credit spreads, stock indexes, the dollar, oil, mortgage rates, bank loans, ADP,
+Baker-Bloom-Davis policy and equity-market uncertainty, the SF Fed daily news sentiment, Michigan's current-conditions and
+expectations indexes and the Weekly Economic Index (the last is about as useful as VIX). The Kansas City Fed's site timed out.
+Daily and weekly series enter only for complete months (calendar-month averages): `tools/intramonth_research.py` found that a
+month still under way, built from them on day 5, 10 or 20 (month-to-date average, month-to-date plus the latest value carried
+forward, or the last 22 business days), lowers the error of that month's factor by at most about 3%.
 
 **MD9. Monthly price BVAR with missing last months.** Series whose last one to three months are not yet published
 (for example the BEA sales deflators) are kept in the panel: the BVAR is fitted on the complete sample and the
@@ -300,8 +326,13 @@ Every file source has the same contract: one download per file per run, each ser
 against FRED's over their full history before they replaced it (`tools/explore_apis.py`), and **no fallback**: a failed
 download or a missing series fails the run (the workflow emails the failure).
 
-**As-of date.** The run's date is the US Central date (`gdpnow/clock.py`), not the runner's UTC date: FRED rejects a real-time date after its own
-current date (HTTP 400), and GitHub can start the scheduled run hours late, past midnight UTC.
+**As-of date.** The run's date is its data date (`gdpnow/clock.py`): the Eastern date if the run starts at or after 08:30 ET, when
+the first releases come out, else the business day before; weekends and federal holidays roll back to the last business day. GitHub
+starts scheduled runs hours late (on 2026-12-01 the Monday-evening run started at 05:10 ET Tuesday and, stamped with the Central
+date, recorded November 30's data as December 1). The data date is never after the Central date, so FRED's real-time requests stay
+valid. The daily workflow runs at 18:23 and 23:47 UTC on weekdays (after the 10:00 ET releases and FRED's lag; the later run catches
+late FRED updates and the Atlanta Fed's posting); each run replaces that data date's record, and the record keeps the run's start
+time (`run_started`). The MIDAS workflow starts when a replication run finishes and uses the same data date.
 
 **Daily change check (`gdpnow/probe.py`).** Before building, the daily run repeats the cheap signal of every request logged by the
 last production build and skips the build when none changed (and the code, config, month and last run are as before). The signal

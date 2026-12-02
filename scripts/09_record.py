@@ -8,6 +8,7 @@ Usage: python scripts/09_record.py --asof YYYY-MM-DD [--vintage YYYYMMDD] [--for
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -63,6 +64,42 @@ def benchmark(con, quarter, asof, gdp, vintage):
     return gdpnow, integrity, row
 
 
+def restate_benchmarks(con):
+    """Correct the GDPNow comparison of earlier records when the Atlanta Fed posted an update after that day's run.
+
+    A run records GDPNow's latest update on or before its as-of date, but only what the workbook held when the run
+    started: a workbook posted late (around holidays) leaves the record comparing with an older update. Each record's
+    benchmark is re-read from the published path now loaded and replaced by a later update dated BEFORE the record's
+    as-of date. A same-day update is never filled in afterwards: a scheduled run delayed into the early morning starts
+    before that day's releases, which the same-day GDPNow update already includes. The nowcast and the L1 integrity
+    line (tied to that day's workbook) are kept."""
+    hist = OUT / 'history.csv'
+    if not hist.exists():
+        return
+    df = pd.read_csv(hist)
+    fixed = []
+    for i, r in df.iterrows():
+        day_before = (pd.Timestamp(r['asof']) - pd.Timedelta(days=1)).date().isoformat()
+        pdate, pub = published_on(con, r['quarter'], day_before)
+        if pdate is None or (isinstance(r['gdpnow_date'], str) and pdate <= r['gdpnow_date']):
+            continue
+        g, c = pub.get('growth', {}), pub.get('contribution', {})
+        gdpnow = {'date': pdate, 'gdp': g.get('GDP'), 'growth': {k: g.get(k) for k in KEYS}, 'contribution': {k: c.get(k) for k in KEYS + ['V']}}
+        upd = {'gdpnow_date': pdate, 'gdpnow': g.get('GDP'), 'diff': float(r['nowcast']) - g['GDP'] if g.get('GDP') is not None else None,
+               **{f'gd_{k}': g.get(k) for k in KEYS}, **{f'cd_{k}': c.get(k) for k in KEYS + ['V']}}
+        for k, v in upd.items():
+            df.at[i, k] = v
+        run = OUT / 'runs' / f'{r["asof"]}.json'
+        if run.exists():
+            rec = json.loads(run.read_text())
+            rec['gdpnow'] = gdpnow
+            run.write_text(json.dumps(rec, indent=1))
+        fixed.append(f'{r["asof"]}: {r["gdpnow_date"]} -> {pdate}')
+    if fixed:
+        df.to_csv(hist, index=False)
+        print('GDPNow benchmark restated (update posted after the run):', '; '.join(fixed))
+
+
 def carry_forward(asof, prev, vintage):
     """No new public data since the run for `prev`: the day's record repeats that run's nowcast (flagged
     `unchanged`); only the benchmark (GDPNow's published numbers, the L1 integrity line) is refreshed."""
@@ -74,11 +111,12 @@ def carry_forward(asof, prev, vintage):
     vintage = vintage or store.latest_vintage(con)
     gdpnow, integrity, upd = benchmark(con, rec['quarter'], asof, rec['nowcast']['gdp'], vintage)
     since = rec.get('unchanged', {}).get('since', prev)
-    rec.update(asof=asof, gdpnow=gdpnow, integrity=integrity, unchanged={'since': since})
+    rec.update(asof=asof, run_started=os.environ.get('GDPNOW_RUN_STARTED'), gdpnow=gdpnow, integrity=integrity, unchanged={'since': since})
     (OUT / 'runs' / f'{asof}.json').write_text(json.dumps(rec, indent=1))
     row = {**old, 'asof': asof, **upd, 'unchanged': True}
     df = pd.concat([df[df['asof'] != asof], pd.DataFrame([row])], ignore_index=True).sort_values('asof')
     df.to_csv(hist, index=False)
+    restate_benchmarks(con)
     print(f'{asof}: no new public data since {since}; nowcast {old["nowcast"]:.3f} carried forward, '
           f'GDPNow {upd["gdpnow"]} (update {upd["gdpnow_date"]})')
 
@@ -169,7 +207,7 @@ def main():
     vintage = a.vintage or store.latest_vintage(con)
     l1, l1_pub = l1_integrity(con, vintage)
     rec = {
-        'asof': asof, 'quarter': quarter, 'last_actual_quarter': str(T),
+        'asof': asof, 'run_started': os.environ.get('GDPNOW_RUN_STARTED'), 'quarter': quarter, 'last_actual_quarter': str(T),
         'nowcast': {'gdp': gdp, 'aggregates': agg,
                     'components': {r.id: {'label': r.label, 'growth': r.growth_pct, 'contribution': r.contribution}
                                    for r in comps.itertuples()}},
@@ -197,6 +235,7 @@ def main():
     df = pd.read_csv(hist) if hist.exists() else pd.DataFrame(columns=['asof'])
     df = pd.concat([df[df['asof'] != asof], pd.DataFrame([row])], ignore_index=True).sort_values('asof')
     df.to_csv(hist, index=False)
+    restate_benchmarks(con)
     print(f'{asof} {quarter}: nowcast {gdp:.3f}  GDPNow {row["gdpnow"]} (update {pdate})  '
           f'L1 check {row["l1_minus_gdpnow"]}  -> {out.relative_to(ROOT)}, history rows {len(df)}')
 

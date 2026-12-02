@@ -545,13 +545,36 @@ def regional_surveys(cx):
     """Public regional Fed manufacturing surveys (Philadelphia, New York, Dallas; the only districts on FRED): diffusion
     indexes averaged across available districts (D2/D3 substitutes for ISM components)."""
     f = cx.fred_opt
-    comp = [f('GACDFSA066MSFRBPHI'), f('GACDISA066MSFRBNY'), f('BACTSAMFRBDAL')]
+    # ISM-style composites: the ISM PMI is the equal-weighted average of new orders, production, employment, supplier deliveries
+    # and inventories, and Haver's BOISM is that average of the Philadelphia survey's indexes (fit to the workbook: weights 0.10 each
+    # on 50 + x/2, corr 0.995; the headline general-activity index gave 0.84). A district without all five in a month is left out.
+    five = lambda ids: pd.concat([f(i) for i in ids], axis=1).mean(axis=1, skipna=False) if all(f(i) is not None for i in ids) else None
+    ism_ph = five(['NOCDFSA066MSFRBPHI', 'SHCDFSA066MSFRBPHI', 'NECDFSA066MSFRBPHI', 'DTCDFSA066MSFRBPHI', 'IVCDFSA066MSFRBPHI'])
+    ism_ny = five(['NOCDISA066MSFRBNY', 'SHCDISA066MSFRBNY', 'NECDISA066MSFRBNY', 'DTCDISA066MSFRBNY', 'IVCDISA066MSFRBNY'])
+    ism_da = five(['VNWOSAMFRBDAL', 'PRODSAMFRBDAL', 'NEMPSAMFRBDAL', 'DTMSAMFRBDAL', 'FGISAMFRBDAL'])
+    comp = [ism_ph, ism_ny, ism_da]
     inv = [f('IVCDFSA066MSFRBPHI'), f('IVCDISA066MSFRBNY'), f('FGISAMFRBDAL')]   # every live district inventory index (Dallas's materials index ends December 2017)
     prc = [f('PPCDFSA066MSFRBPHI'), f('PPCDISA066MSFRBNY'), f('PRMSAMFRBDAL')]
     avg = lambda xs: pd.concat([x for x in xs if x is not None], axis=1).mean(axis=1)
     return {'composite': avg(comp), 'inventories': avg(inv), 'prices': avg(prc),
-            'philly_current': f('GACDFSA066MSFRBPHI'), 'philly_future': f('GAFDFSA066MSFRBPHI'),
+            'philly_ism': ism_ph, 'philly_current': f('GACDFSA066MSFRBPHI'), 'philly_future': f('GAFDFSA066MSFRBPHI'),
             'empire': f('GACDISA066MSFRBNY'), 'dallas': f('BACTSAMFRBDAL'), 'michigan': f('UMCSENT')}
+
+
+def factor_extras(cx, specs):
+    """Extra factor-panel series from FRED, `specs` like 'NFCI:lev,CCSA:dl' (transform lev, d = difference, dl = 1200*dlog). Daily and
+    weekly series are averaged over complete months only (a month still under way would otherwise become the newest month)."""
+    out = {}
+    first = pd.Timestamp(cx.asof).to_period('M').to_timestamp()
+    for spec in [x for x in specs.split(',') if x.strip()]:
+        sid, kind = spec.strip().split(':')
+        s = P.fred(cx.con, sid, cx.asof).dropna()
+        if len(s) > 2 and np.median(np.diff(s.index.values).astype('timedelta64[D]').astype(int)) < 25:
+            s = s[s.index < first].resample('ME').mean()
+        else:
+            s = me(s)
+        out[spec.strip()] = s if kind == 'lev' else (s.diff() if kind == 'd' else 1200 * np.log(s / s.shift(1)))
+    return out
 
 
 # ----------------------------------------------------------------------------------- indicator panel
@@ -702,9 +725,10 @@ def build_indicators(cx, prices, nipa_q, inv):
     contrib = {'NetExportsGoodsMonthlyContrib': L.pop('_contrib_Goods'), 'NetSvcExportsMonthlyContrib': L.pop('_contrib_Svc')}
     for k in [k for k in L if k.startswith('_')]:
         del L[k]
-    # Philly Fed survey levels (BOFGX future activity; BOISM current activity on ISM-style scale).
+    # Philly Fed survey levels (BOFGX future general activity; BOISM Haver's ISM-weighted index: 50 + the average of the current
+    # new orders, shipments, employment, delivery time and inventories indexes / 2; see regional_surveys).
     L['BOFGX@SURVEYS'] = f('GAFDFSA066MSFRBPHI')
-    L['BOISM@SURVEYS'] = 50 + f('GACDFSA066MSFRBPHI') / 2
+    L['BOISM@SURVEYS'] = 50 + regional_surveys(cx)['philly_ism'] / 2
     levels = cx.long_history(pd.DataFrame({k: me(v) for k, v in L.items()}).sort_index(), 'MonthlyLevels')
     return levels, pd.DataFrame({k: me(v) for k, v in contrib.items()})
 

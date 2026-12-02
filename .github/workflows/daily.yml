@@ -2,7 +2,11 @@ name: daily-nowcast
 
 on:
   schedule:
-    - cron: '41 21 * * 1-5'    # weekdays 21:41 UTC (5:41pm EDT / 4:41pm EST), after the day's releases and the Atlanta Fed update
+    # Weekdays, after the 8:30/10:00 ET releases and FRED's lag: 18:23 UTC (1:23pm EST / 2:23pm EDT), and a later run at 23:47 UTC
+    # (6:47pm EST / 7:47pm EDT) for late FRED updates and the Atlanta Fed's GDPNow posting (cheap when nothing is new). GitHub can start
+    # either hours late; the record's date is the data date (gdpnow/clock.py), not the start date.
+    - cron: '23 18 * * 1-5'
+    - cron: '47 23 * * 1-5'
   workflow_dispatch:
     inputs:
       asof:
@@ -70,7 +74,8 @@ jobs:
           git config user.name 'github-actions'
           git config user.email 'actions@github.com'
           if [ "${{ steps.run.outcome }}" = "success" ]; then git add docs/data; else git add docs/data/status.json; git add docs/data/held 2>/dev/null || true; fi
-          git diff --cached --quiet || git commit -m "Daily run $(date -u +%F): ${{ steps.run.outcome }}"
+          ASOF=$(python -c "import json; print(json.load(open('docs/data/status.json'))['asof'])")
+          git diff --cached --quiet || git commit -m "Daily run $ASOF: ${{ steps.run.outcome }}"
           git restore .        # discard other tracked files the run rewrote (e.g. registry/workbook_history_prefix.csv)
           git pull --rebase origin main && git push origin HEAD:main
       - name: Show the day's warnings (published, not held)
