@@ -292,7 +292,14 @@ current new orders, shipments, employment, delivery time and inventories indexes
 workbook series; the headline general-activity index used before gave 0.84 and could move in the opposite direction).
 `tools/factor_research.py` screens further public series for the factor (opt-in through `GDPNOW_FACTOR_EXTRA`, not used
 in production): the Chicago Fed NFCI and other financial-conditions series improve the newest-month factor modestly
-(about 5% lower error, 2021-26), not enough to adopt.
+(about 5% lower error, 2021-26), not enough to adopt. Tested and rejected (2026-12-02): every sub-index of the Philadelphia,
+New York and Dallas manufacturing surveys, the Dallas services and retail surveys, the Richmond manufacturing and services
+surveys (bank website), Treasury yields, credit spreads, stock indexes, the dollar, oil, mortgage rates, bank loans, ADP,
+Baker-Bloom-Davis policy and equity-market uncertainty, the SF Fed daily news sentiment, Michigan's current-conditions and
+expectations indexes and the Weekly Economic Index (the last is about as useful as VIX). The Kansas City Fed's site timed out.
+Daily and weekly series enter only for complete months (calendar-month averages): `tools/intramonth_research.py` found that a
+month still under way, built from them on day 5, 10 or 20 (month-to-date average, month-to-date plus the latest value carried
+forward, or the last 22 business days), lowers the error of that month's factor by at most about 3%.
 
 **MD9. Monthly price BVAR with missing last months.** Series whose last one to three months are not yet published
 (for example the BEA sales deflators) are kept in the panel: the BVAR is fitted on the complete sample and the
