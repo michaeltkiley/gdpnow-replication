@@ -75,7 +75,12 @@ HAND = [  # (FRED id, transform, note)
     ('ANFCI', 'd', 'adjusted NFCI'), ('STLFSI4', 'lev', 'St. Louis stress'), ('DTWEXBGS', 'dl', 'broad dollar'),
     ('DCOILWTICO', 'dl', 'WTI'), ('GASREGW', 'dl', 'gasoline'), ('MORTGAGE30US', 'd', '30y mortgage'), ('TOTLL', 'dl', 'bank loans H.8'),
     ('CCSA', 'dl', 'continuing claims'), ('UMCSENT', 'lev', 'Michigan sentiment level'), ('ADPMNUSNERSA', 'dl', 'ADP payrolls (late)'),
+    ('USEPUINDXD', 'lev', 'Baker-Bloom-Davis policy uncertainty (daily)'), ('USEPUINDXD', 'd', 'Baker-Bloom-Davis policy uncertainty (daily)'),
+    ('USEPUINDXM', 'lev', 'Baker-Bloom-Davis policy uncertainty (monthly)'), ('WLEMUINDXD', 'lev', 'Baker-Bloom-Davis equity market uncertainty'),
+    ('WLEMUINDXD', 'd', 'Baker-Bloom-Davis equity market uncertainty'), ('WEI', 'lev', 'Weekly Economic Index (Lewis-Mertens-Stock)'),
 ]
+NEWS_URL = 'https://www.frbsf.org/wp-content/uploads/news_sentiment_data.xlsx'      # SF Fed Daily News Sentiment (Shapiro-Sudhof-Wilson)
+MICH_URL = 'https://www.sca.isr.umich.edu/files/tbmiccice.csv'                      # Michigan current conditions (ICC) and expectations (ICE)
 LATE = {'ADPMNUSNERSA'}          # published after the first business day of the next month: not an early series
 IN_PANEL = {'GACDFSA066MSFRBPHI', 'GAFDFSA066MSFRBPHI', 'GACDISA066MSFRBNY', 'BACTSAMFRBDAL'}
 SEEDS = ['GACDFSA066MSFRBPHI', 'GACDISA066MSFRBNY', 'BACTSAMFRBDAL']
@@ -86,7 +91,7 @@ RICHMOND = {'RMFG': 'https://www.richmondfed.org/-/media/RichmondFedOrg/region_c
                     'surveys_of_business_conditions/manufacturing/data/mfg_historicaldata.xlsx',
             'RSVC': 'https://www.richmondfed.org/-/media/RichmondFedOrg/region_communities/regional_data_analysis/regional_economy/'
                     'surveys_of_business_conditions/non-manufacturing/data/nmf_historicaldata.xlsx'}
-KC_PAGES = ['https://www.kansascityfed.org/surveys/manufacturing-survey/', 'https://www.kansascityfed.org/surveys/services-survey/']
+KC_PAGES = []      # the Kansas City Fed site times out from GitHub runners and from here (tried 2026-12-02)
 
 
 def discover_fred():
@@ -179,6 +184,25 @@ def load_candidates():
             log(f'Richmond {k}: {d.index.min():%Y-%m}..{d.index.max():%Y-%m}')
         except Exception as e:
             log('Richmond failed', k, e)
+    try:
+        d = pd.read_excel(io.BytesIO(P.get_bytes(NEWS_URL)), sheet_name='Data')
+        news = monthly(pd.Series(d.iloc[:, 1].to_numpy(), index=pd.to_datetime(d.iloc[:, 0])).astype(float))
+        for kind in ('lev', 'd'):
+            X[f'NEWS:{kind}'] = tf(news, kind)
+            meta[f'NEWS:{kind}'] = 'SF Fed Daily News Sentiment'
+        log(f'news sentiment through {d.iloc[:, 0].max()}')
+    except Exception as e:
+        log('news sentiment failed', e)
+    try:
+        d = pd.read_csv(io.BytesIO(P.get_bytes(MICH_URL)))
+        d.index = pd.to_datetime(d.Month.str.strip() + ' ' + d.YYYY.astype(str), format='%B %Y') + pd.offsets.MonthEnd(0)
+        for c in ('ICC', 'ICE'):
+            v = pd.to_numeric(d[c], errors='coerce').loc['1978-01-01':]                # monthly from 1978 (quarterly before)
+            for kind in ('lev', 'd'):
+                X[f'MICH_{c}:{kind}'] = tf(v, kind)
+                meta[f'MICH_{c}:{kind}'] = f'Michigan {"current conditions" if c == "ICC" else "expectations"}'
+    except Exception as e:
+        log('Michigan components failed', e)
     for page in KC_PAGES:
         try:
             html = P.get_bytes(page).decode('utf-8', 'ignore')
