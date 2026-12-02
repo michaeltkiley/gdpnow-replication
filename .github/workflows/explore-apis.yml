@@ -36,6 +36,18 @@ jobs:
           LPM=$(python -c "import sys; sys.path.insert(0, 'scripts'); import daily; print(daily.last_price_month('$ASOF'))")
           python scripts/02_build_public.py --asof $ASOF --last-price-month $LPM --ism public --force
           python tools/factor_research.py $ASOF
+          for SHRINK in 1 0; do
+            GDPNOW_FACTOR_SHRINK=$SHRINK python scripts/04_estimate.py --level L3 --asof $ASOF --force
+            GDPNOW_FACTOR_SHRINK=$SHRINK python scripts/05_nowcast.py --level L3 --asof $ASOF --force | tee out/nowcast_fixed_shrink$SHRINK.txt
+          done
+          EXTRA=$(python -c "import json; print(','.join(c for c in json.load(open('out/selected.json'))['broad'] if not c.startswith(('RMFG_', 'RSVC_', 'KC_'))))")
+          echo "extra factor series: $EXTRA" | tee out/extra.txt
+          export GDPNOW_FACTOR_EXTRA="$EXTRA"
+          python scripts/02_build_public.py --asof $ASOF --last-price-month $LPM --ism public --force
+          for SHRINK in 1 0; do
+            GDPNOW_FACTOR_SHRINK=$SHRINK python scripts/04_estimate.py --level L3 --asof $ASOF --force
+            GDPNOW_FACTOR_SHRINK=$SHRINK python scripts/05_nowcast.py --level L3 --asof $ASOF --force | tee out/nowcast_extra_shrink$SHRINK.txt
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

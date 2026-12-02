@@ -106,7 +106,8 @@ def discover_fred():
         for h in hits[:3]:
             try:
                 r = fred_json('series/release', series_id=h['id'])['releases'][0]
-                rel.setdefault(r['id'], r['name'])
+                if 'survey' in r['name'].lower():           # a search can land on a non-survey release (Employment Situation)
+                    rel.setdefault(r['id'], r['name'])
             except Exception:
                 pass
     log('FRED releases searched:', json.dumps(rel))
@@ -308,6 +309,7 @@ def main():
         return p
     broad = [c for c in S[(S.dBIC < -6) & ~S.late].cand if c in pool][:40]
     sets = {'production': [], 'selected': sel, 'broad': broad}
+    json.dump({'early0': early0, 'selected': sel, 'broad': broad}, open(OUT / 'selected.json', 'w'), indent=1)
     log(f'\nbroad set ({len(broad)}): {broad}')
     test_months = pd.date_range(TEST[0], TEST[1], freq='ME')
     res = {}
