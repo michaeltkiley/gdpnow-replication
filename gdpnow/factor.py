@@ -8,6 +8,7 @@ with the Stock-Watson (2002, App. A) EM treatment of missing values; (2) OLS for
 variances; (3) Kalman filter and smoother with the idiosyncratic AR(1) terms in the state; (4) AR(3)
 forecasts of f beyond the last month with data.
 """
+import os
 from dataclasses import dataclass
 
 import numpy as np
@@ -144,6 +145,7 @@ def estimate(panel, forecast_to, n_lags=3, shrink=True):
     f = pd.Series(a_s[:, 0], index=z.index)
     # The newest month is often reported by few series. Shrink its factor toward the filter's prediction by the weight those series earn in
     # pseudo real time (edge_weight); the smoother already carried the month back to earlier ones.
+    shrink = shrink and os.environ.get('GDPNOW_FACTOR_SHRINK', '1') != '0'   # GDPNOW_FACTOR_SHRINK=0: no shrink, as GDPNow (experiments)
     w_edge = edge_weight(panel.loc[:last_data], f) if shrink else 1.0
     f.iloc[-1] = a_p[-1][0] + w_edge * (f.iloc[-1] - a_p[-1][0])
 
