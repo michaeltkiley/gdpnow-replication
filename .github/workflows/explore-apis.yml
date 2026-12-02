@@ -1,31 +1,43 @@
 name: explore-apis
+# TEMPORARY (branch claude/festive-galileo-rlgh3c only): factor candidate research. Revert before merging.
 on:
   workflow_dispatch:
     inputs:
       which:
-        description: 'Space-separated test groups'
+        description: 'unused'
         required: false
 permissions:
   contents: read
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install duckdb pandas openpyxl numpy
-      - run: sudo apt-get install -y poppler-utils
+          cache: pip
+      - run: pip install -r requirements.txt
       - uses: actions/cache/restore@v4
         with:
           path: data/gdpnow.duckdb
           key: explore-none
           restore-keys: state-
-      - env:
+      - name: Factor candidate research
+        env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
           BLS_CONTACT: ${{ secrets.BLS_CONTACT }}
-        run: python tools/explore_apis.py ${{ inputs.which || 'fresh1' }}
+        run: |
+          set -e
+          ASOF=2026-12-02
+          LPM=$(python -c "import sys; sys.path.insert(0, 'scripts'); import daily; print(daily.last_price_month('$ASOF'))")
+          python scripts/02_build_public.py --asof $ASOF --last-price-month $LPM --ism public --force
+          python tools/factor_research.py $ASOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factor-research
+          path: out/
