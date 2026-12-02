@@ -8,6 +8,7 @@ Usage: python scripts/09_record.py --asof YYYY-MM-DD [--vintage YYYYMMDD] [--for
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -110,7 +111,7 @@ def carry_forward(asof, prev, vintage):
     vintage = vintage or store.latest_vintage(con)
     gdpnow, integrity, upd = benchmark(con, rec['quarter'], asof, rec['nowcast']['gdp'], vintage)
     since = rec.get('unchanged', {}).get('since', prev)
-    rec.update(asof=asof, gdpnow=gdpnow, integrity=integrity, unchanged={'since': since})
+    rec.update(asof=asof, run_started=os.environ.get('GDPNOW_RUN_STARTED'), gdpnow=gdpnow, integrity=integrity, unchanged={'since': since})
     (OUT / 'runs' / f'{asof}.json').write_text(json.dumps(rec, indent=1))
     row = {**old, 'asof': asof, **upd, 'unchanged': True}
     df = pd.concat([df[df['asof'] != asof], pd.DataFrame([row])], ignore_index=True).sort_values('asof')
@@ -206,7 +207,7 @@ def main():
     vintage = a.vintage or store.latest_vintage(con)
     l1, l1_pub = l1_integrity(con, vintage)
     rec = {
-        'asof': asof, 'quarter': quarter, 'last_actual_quarter': str(T),
+        'asof': asof, 'run_started': os.environ.get('GDPNOW_RUN_STARTED'), 'quarter': quarter, 'last_actual_quarter': str(T),
         'nowcast': {'gdp': gdp, 'aggregates': agg,
                     'components': {r.id: {'label': r.label, 'growth': r.growth_pct, 'contribution': r.contribution}
                                    for r in comps.itertuples()}},

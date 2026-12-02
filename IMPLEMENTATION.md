@@ -326,8 +326,13 @@ Every file source has the same contract: one download per file per run, each ser
 against FRED's over their full history before they replaced it (`tools/explore_apis.py`), and **no fallback**: a failed
 download or a missing series fails the run (the workflow emails the failure).
 
-**As-of date.** The run's date is the US Central date (`gdpnow/clock.py`), not the runner's UTC date: FRED rejects a real-time date after its own
-current date (HTTP 400), and GitHub can start the scheduled run hours late, past midnight UTC.
+**As-of date.** The run's date is its data date (`gdpnow/clock.py`): the Eastern date if the run starts at or after 08:30 ET, when
+the first releases come out, else the business day before; weekends and federal holidays roll back to the last business day. GitHub
+starts scheduled runs hours late (on 2026-12-01 the Monday-evening run started at 05:10 ET Tuesday and, stamped with the Central
+date, recorded November 30's data as December 1). The data date is never after the Central date, so FRED's real-time requests stay
+valid. The daily workflow runs at 18:23 and 23:47 UTC on weekdays (after the 10:00 ET releases and FRED's lag; the later run catches
+late FRED updates and the Atlanta Fed's posting); each run replaces that data date's record, and the record keeps the run's start
+time (`run_started`). The MIDAS workflow starts when a replication run finishes and uses the same data date.
 
 **Daily change check (`gdpnow/probe.py`).** Before building, the daily run repeats the cheap signal of every request logged by the
 last production build and skips the build when none changed (and the code, config, month and last run are as before). The signal
