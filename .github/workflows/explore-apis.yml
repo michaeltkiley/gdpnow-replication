@@ -1,31 +1,57 @@
 name: explore-apis
+# TEMPORARY (branch claude/festive-galileo-rlgh3c only): production check of the factor changes. Revert before merging.
 on:
   workflow_dispatch:
     inputs:
       which:
-        description: 'Space-separated test groups'
+        description: 'unused'
         required: false
 permissions:
   contents: read
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install duckdb pandas openpyxl numpy
-      - run: sudo apt-get install -y poppler-utils
+          cache: pip
+      - run: pip install -r requirements.txt
       - uses: actions/cache/restore@v4
         with:
           path: data/gdpnow.duckdb
           key: explore-none
           restore-keys: state-
-      - env:
+      - name: Production nowcast 2026-12-02
+        env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
           BLS_CONTACT: ${{ secrets.BLS_CONTACT }}
-        run: python tools/explore_apis.py ${{ inputs.which || 'fresh1' }}
+        run: |
+          set -e
+          mkdir -p out
+          ASOF=2026-12-02
+          LPM=$(python -c "import sys; sys.path.insert(0, 'scripts'); import daily; print(daily.last_price_month('$ASOF'))")
+          python scripts/02_build_public.py --asof $ASOF --last-price-month $LPM --ism public --force
+          python - <<PY | tee out/factor.txt
+          import pickle, sys, warnings; warnings.filterwarnings('ignore'); sys.path.insert(0, '.')
+          import pandas as pd
+          from gdpnow import factor as FC
+          inp, panel, _, _ = pickle.load(open('data/20261202_public_inputs.pkl', 'rb'))['bundle']
+          for sh in (False, True):
+              r = FC.estimate(panel, pd.Timestamp('2027-03-31'), shrink=sh)
+              print('shrink', sh, 'rho', r.rho.round(3), 'sigma_u', round(float(r.sigma_u), 3), 'edge weight', round(r.edge_weight, 3))
+              print(r.factor.loc['2026-06':'2027-03'].round(3).to_string())
+          PY
+          for SHRINK in 1 0; do
+            GDPNOW_FACTOR_SHRINK=$SHRINK python scripts/04_estimate.py --level L3 --asof $ASOF --force
+            GDPNOW_FACTOR_SHRINK=$SHRINK python scripts/05_nowcast.py --level L3 --asof $ASOF --force | tee out/nowcast_shrink$SHRINK.txt
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factor-check
+          path: out/

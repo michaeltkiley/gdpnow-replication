@@ -10,6 +10,8 @@ idiosyncratic_ar_lags = 1           # Mods Apr-2018 eq 8
 standardize = true                  # WP step 2b (mean 0, sd 1 after stationarity transform)
 outlier_replacement = false         # Mods Apr-2020 (discontinued)
 ism_gate = true                     # WP fn 12: month-h data not used until the month-h ISM manufacturing release
+ar_exclude = ["2020-01", "2020-12"] # NOT GDPNow (deviation): months left out of the factor's AR fit (rho, sigma_u). The COVID swings
+                                    # (-21.9 in Apr 2020) pull the AR(1) term from about 0.44 to 0.19; the loadings keep the full sample.
 
 [faar]                              # factor-augmented autoregressions for monthly indicators
 own_lags = [1, 6]                   # Mods Apr-2022 (max lowered from 12 to 6)

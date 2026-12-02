@@ -15,6 +15,15 @@ import numpy as np
 import pandas as pd
 
 
+def _ar_exclude():
+    from .config import load_toml
+    a, b = load_toml('spec.toml')['factor'].get('ar_exclude', ['1800-01', '1800-01'])
+    return pd.Timestamp(a).to_period('M').to_timestamp(how='end').normalize(), pd.Timestamp(b).to_period('M').to_timestamp(how='end').normalize()
+
+
+AR_EXCLUDE = _ar_exclude()
+
+
 @dataclass
 class FactorResult:
     factor: pd.Series        # smoothed through last data month, AR(3) forecast after
@@ -104,8 +113,12 @@ def estimate(panel, forecast_to, n_lags=3, shrink=True):
     f0 = pca_em(z)
 
     # OLS: factor AR(n_lags), loadings, idiosyncratic AR(1).
-    F = np.column_stack([f0.shift(k).to_numpy() for k in range(1, n_lags + 1)])
-    rho, u = _ols(f0.to_numpy(), F)
+    # AR fit without the excluded months (spec factor.ar_exclude): an equation is dropped when its month or any of its lags is excluded.
+    f_ar = f0.copy()
+    lo, hi = AR_EXCLUDE
+    f_ar[(f_ar.index >= lo) & (f_ar.index <= hi)] = np.nan
+    F = np.column_stack([f_ar.shift(k).to_numpy() for k in range(1, n_lags + 1)])
+    rho, u = _ols(f_ar.to_numpy(), F)
     sigma_u = np.nanstd(u, ddof=n_lags)
     gamma, phi, sig_v = {}, {}, {}
     for c in z:
