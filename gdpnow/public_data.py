@@ -121,9 +121,12 @@ def _get_core(url, tries=4, throttle=False):
                                         timeout=120) as r:
                 return json.loads(r.read().decode())
         except Exception as e:
-            if k == tries - 1:
+            code = getattr(e, 'code', None)
+            if k == tries - 1 or code in (401, 403, 404):    # auth / not-found won't heal: fail fast
                 raise
-            time.sleep(30 * (k + 1) if getattr(e, 'code', None) == 429 else 2 * (k + 1))
+            # 429, 5xx and FRED's occasional spurious 400 need minutes, not seconds, to clear
+            slow = code == 429 or code == 400 or (code or 0) >= 500
+            time.sleep(30 * (k + 1) if code == 429 else 15 * (k + 1) if slow else 2 * (k + 1))
 
 
 def _get(url, tries=4):
