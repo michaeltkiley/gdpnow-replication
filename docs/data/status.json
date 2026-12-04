@@ -1,7 +1,7 @@
 {
  "asof": "2026-12-03",
- "ok": true,
- "message": "ok",
- "started": "2026-12-03T22:20:57+00:00",
- "finished": "2026-12-03T22:48:53+00:00"
+ "ok": false,
+ "message": "run failed: probe request failed (GET_JSON https://api.stlouisfed.org/fred/series/observations?series_id=EXHOSLUSM495S&api_key={ENV:FRED_API_KEY}&file_type=json&re): HTTP Error 400: Bad Request",
+ "started": "2026-12-04T09:46:08+00:00",
+ "finished": "2026-12-04T09:46:58+00:00"
 }
