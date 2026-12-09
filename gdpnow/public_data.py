@@ -201,6 +201,13 @@ def record_head(url, head):
     _record('BULK_HEAD', url, None, head_digest(*head))
 
 
+def strip_realtime(url):
+    """The URL without its realtime_start / realtime_end parameters (current vintage)."""
+    u = urllib.parse.urlsplit(url)
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(u.query, keep_blank_values=True) if k not in ('realtime_start', 'realtime_end')]
+    return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(q)))
+
+
 def replay(kind, url, body):
     """Fetch a logged request again (no recording); returns the digest of the response."""
     if kind == 'GET_JSON':

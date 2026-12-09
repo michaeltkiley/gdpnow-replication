@@ -23,7 +23,15 @@ def run(con, asof, workers=WORKERS):
     def one(r):
         key, kind, url, body, digest = r
         try:
-            new = P.replay(kind, P.detokenise(url, asof), P.detokenise(body, asof))
+            u = P.detokenise(url, asof)
+            try:
+                new = P.replay(kind, u, P.detokenise(body, asof))
+            except Exception as e:
+                # Same fallback as the build (public_data._alfred_get): licensed series (e.g. NAR existing-home sales)
+                # intermittently answer a real-time-period request with 400; retry on the current vintage.
+                if kind != 'GET_JSON' or 'series/observations' not in u or getattr(e, 'code', None) != 400:
+                    raise
+                new = P.replay(kind, P.strip_realtime(u), None)
         except Exception as e:                       # a failed request is a failed probe, never "no change"
             raise RuntimeError(f'probe request failed ({kind} {url[:120]}): {e}') from e
         return (url, new != digest)
