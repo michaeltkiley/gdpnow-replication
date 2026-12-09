@@ -1,86 +1,86 @@
 {
  "asof": "2026-12-08",
- "run_started": "2026-12-09T03:50:44+00:00",
+ "run_started": "2026-12-09T11:55:53+00:00",
  "quarter": "2026Q4",
  "last_actual_quarter": "2026-09-30",
  "nowcast": {
-  "gdp": 1.747846720971924,
+  "gdp": 1.7478467209716353,
   "aggregates": {
-   "GDP": 1.747846720971924,
-   "final_sales": 0.9606931039086941,
-   "final_sales_domestic": 3.401184367737131,
-   "private_domestic_final_purchases": 3.8221759862996807,
-   "PCE": 2.4861741102964796,
-   "cipi_level": 64.4814996217603,
+   "GDP": 1.7478467209716353,
+   "final_sales": 0.9606931039084943,
+   "final_sales_domestic": 3.40118436773702,
+   "private_domestic_final_purchases": 3.822175986299592,
+   "PCE": 2.486174110296391,
+   "cipi_level": 64.48149962175567,
    "cipi_prev": 19.106739333195947,
-   "cipi_change": 45.37476028856436,
-   "net_exports_level": -1491.1651648547868
+   "cipi_change": 45.37476028855973,
+   "net_exports_level": -1491.1651648547963
   },
   "components": {
    "CTG": {
     "label": "PCE goods",
     "growth": 2.8455728140901915,
-    "contribution": 0.5947404631153801
+    "contribution": 0.5947404631153672
    },
    "CS": {
     "label": "PCE services",
-    "growth": 2.3243544140455485,
-    "contribution": 1.078968917740713
+    "growth": 2.3243544140454375,
+    "contribution": 1.0789689177406496
    },
    "FNE": {
     "label": "Equipment",
-    "growth": 20.120662162170632,
-    "contribution": 1.1755807838619883
+    "growth": 20.120662162170944,
+    "contribution": 1.1755807838619774
    },
    "FNP": {
     "label": "Intellectual property products",
-    "growth": 8.205353419304661,
-    "contribution": 0.46685712024908943
+    "growth": 8.205353419302398,
+    "contribution": 0.4668571202489523
    },
    "FNS": {
     "label": "Nonresidential structures",
-    "growth": 5.857173363215651,
-    "contribution": 0.1708661187556123
+    "growth": 5.8571733632189815,
+    "contribution": 0.1708661187557042
    },
    "FR": {
     "label": "Residential",
     "growth": -6.084982052412169,
-    "contribution": -0.222460008483428
+    "contribution": -0.22246000848342393
    },
    "GF": {
     "label": "Federal government",
-    "growth": 2.9970152875480105,
-    "contribution": 0.18552356896837896
+    "growth": 2.997015287548188,
+    "contribution": 0.1855235689683861
    },
    "GS": {
     "label": "State and local government",
     "growth": 0.43781844361956423,
-    "contribution": 0.049432412283440086
+    "contribution": 0.04943241228343907
    },
    "XM": {
     "label": "Goods exports",
-    "growth": 9.939573615912888,
-    "contribution": 0.707426620356998
+    "growth": 9.939573615913645,
+    "contribution": 0.7074266203570376
    },
    "XS": {
     "label": "Services exports",
-    "growth": 0.4481584077613343,
-    "contribution": 0.018040146854274484
+    "growth": 0.44815840776097904,
+    "contribution": 0.018040146854258355
    },
    "MM": {
     "label": "Goods imports",
-    "growth": 26.95979067515586,
-    "contribution": -2.983824327929014
+    "growth": 26.95979067515757,
+    "contribution": -2.9838243279291174
    },
    "MS": {
     "label": "Services imports",
-    "growth": 9.945115109552717,
-    "contribution": -0.2784400814863315
+    "growth": 9.945115109552539,
+    "contribution": -0.27844008148631993
    },
    "V": {
     "label": "Change in private inventories",
     "growth": NaN,
-    "contribution": 0.7851349866848223
+    "contribution": 0.7851349866847257
    }
   }
  },
@@ -123,5 +123,5 @@
   "l1_minus_gdpnow": 0.000549526352666696,
   "workbook_vintage": "20261208"
  },
- "code_hash": "687fc0e1395cfd47"
+ "code_hash": "ee66500cfd1e0e02"
 }
