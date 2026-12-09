@@ -1,7 +1,10 @@
 {
- "asof": "2026-12-07",
+ "asof": "2026-12-08",
  "ok": true,
  "message": "ok",
- "started": "2026-12-08T08:38:13+00:00",
- "finished": "2026-12-08T08:53:00+00:00"
+ "started": "2026-12-09T03:50:44+00:00",
+ "finished": "2026-12-09T04:10:16+00:00",
+ "warnings": [
+  "input relearned: 1 series read in an earlier run under other gates or code are not read today (gates today: aei_window=closed); baseline relearned"
+ ]
 }
