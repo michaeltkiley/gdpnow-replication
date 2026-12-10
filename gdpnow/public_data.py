@@ -314,6 +314,8 @@ def _archived(con, source, series, asof):
 
 
 def _archive(con, source, series, asof, s):
+    if os.environ.get('GDPNOW_OVERRIDE'):       # release-effect runs read mixed vintages: never write the shared store
+        return
     df = pd.DataFrame({'source': source, 'series': series, 'as_of': str(asof), 'retrieved_at': dt.datetime.now(),
                        'date': s.index, 'value': s.to_numpy()})
     store.replace_rows(con, 'raw_pulls', df, {'source': source, 'series': series, 'as_of': str(asof)})
