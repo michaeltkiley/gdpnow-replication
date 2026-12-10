@@ -11144,40 +11144,52 @@
  },
  "raw_trade_pulls": [
   {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U001B:M|1|Manufacturing and trade industries",
+   "as_of": "2026-12-09",
+   "n": 357
+  },
+  {
    "source": "ids0182",
-   "series": "exports|Census-based|SA|22010",
+   "series": "imports|Census-based|SA|2",
    "as_of": "2026-12-09",
    "n": 334
   },
   {
    "source": "bea",
-   "series": "NIUnderlyingDetail:U20405:M|160|Imputed rental of owner-occupied nonfarm housing (21)",
+   "series": "NIPA:T50806B:Q|25|Nonmerchant wholesale trade",
    "as_of": "2026-12-09",
-   "n": 814
+   "n": 120
   },
   {
    "source": "bea",
-   "series": "NIUnderlyingDetail:U50706BM:M|15|Retail trade",
+   "series": "NIPA:T70205B:Q|28|Imports",
+   "as_of": "2026-12-09",
+   "n": 239
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50806B:Q|10|Retail trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50806B:Q|7|Wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U50705BM3:M|15|Retail trade industries",
    "as_of": "2026-12-09",
    "n": 357
   },
   {
    "source": "bea",
-   "series": "NIUnderlyingDetail:U70205S:M|14|14,000 lbs. GVW and under, imports",
+   "series": "NIUnderlyingDetail:U20405:M|139|Cosmetic / perfumes / bath / nail preparations and implements",
    "as_of": "2026-12-09",
-   "n": 610
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U50404:Q|46|Improvements",
-   "as_of": "2026-12-09",
-   "n": 271
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50809B:Q|20|Wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
+   "n": 814
   },
   {
    "source": "ids0182",
@@ -11187,7 +11199,169 @@
   },
   {
    "source": "ids0182",
+   "series": "exports|Census-based|SA|22220",
+   "as_of": "2026-12-09",
+   "n": 334
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50809B:Q|21|Merchant wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U002BUI:M|51|Retail trade industries",
+   "as_of": "2026-12-09",
+   "n": 357
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U20405:M|160|Imputed rental of owner-occupied nonfarm housing (21)",
+   "as_of": "2026-12-09",
+   "n": 814
+  },
+  {
+   "source": "ids0182",
+   "series": "exports|Census-based|SA|21100",
+   "as_of": "2026-12-09",
+   "n": 334
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50805B:Q|7|Wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U50404:Q|46|Improvements",
+   "as_of": "2026-12-09",
+   "n": 271
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U20405:M|266|Other imputed commissions",
+   "as_of": "2026-12-09",
+   "n": 358
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U70205S:M|32|Plus: Canadian imports",
+   "as_of": "2026-12-09",
+   "n": 717
+  },
+  {
+   "source": "ids0182",
+   "series": "imports|Census-based|SA|21301",
+   "as_of": "2026-12-09",
+   "n": 334
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U70205S:M|33|Plus: Mexican imports",
+   "as_of": "2026-12-09",
+   "n": 501
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U50405:Q|46|Improvements",
+   "as_of": "2026-12-09",
+   "n": 271
+  },
+  {
+   "source": "ids0182",
    "series": "exports|Census-based|SA|2",
+   "as_of": "2026-12-09",
+   "n": 334
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50809B:Q|20|Wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "bea_trade",
+   "series": "BOPSIMP",
+   "as_of": "2026-12-09",
+   "n": 418
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U001BC:M|28|Merchant wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 357
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50805B:Q|21|Merchant wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "ids0182",
+   "series": "exports|BP-based|SA|NMGLD",
+   "as_of": "2026-12-09",
+   "n": 334
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50806B:Q|21|Wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U50705BM3:M|6|Wholesale trade industries",
+   "as_of": "2026-12-09",
+   "n": 357
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U20404:M|160|Imputed rental of owner-occupied nonfarm housing (21)",
+   "as_of": "2026-12-09",
+   "n": 814
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50805B:Q|24|Nonmerchant wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U20404:M|139|Cosmetic / perfumes / bath / nail preparations and implements",
+   "as_of": "2026-12-09",
+   "n": 814
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50809B:Q|24|Nonmerchant wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U20404:M|266|Other imputed commissions",
+   "as_of": "2026-12-09",
+   "n": 358
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50809A:Q|9|Wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 204
+  },
+  {
+   "source": "bea_trade",
+   "series": "BOPSEXP",
+   "as_of": "2026-12-09",
+   "n": 418
+  },
+  {
+   "source": "ids0182",
+   "series": "imports|Census-based|SA|22020",
    "as_of": "2026-12-09",
    "n": 334
   },
@@ -11198,16 +11372,22 @@
    "n": 357
   },
   {
-   "source": "ids0182",
-   "series": "imports|Census-based|SA|22020",
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U001BC:M|1|Manufacturing and trade industries",
    "as_of": "2026-12-09",
-   "n": 334
+   "n": 357
   },
   {
    "source": "bea",
-   "series": "NIUnderlyingDetail:U70205S:M|33|Plus: Mexican imports",
+   "series": "NIPA:T50806B:Q|22|Merchant wholesale trade",
    "as_of": "2026-12-09",
-   "n": 501
+   "n": 120
+  },
+  {
+   "source": "ids0182",
+   "series": "imports|Census-based|SA|21300",
+   "as_of": "2026-12-09",
+   "n": 334
   },
   {
    "source": "ids0182",
@@ -11223,51 +11403,15 @@
   },
   {
    "source": "bea",
-   "series": "NIUnderlyingDetail:U50705BM3:M|15|Retail trade industries",
+   "series": "NIUnderlyingDetail:U002BUI:M|1|Manufacturing and trade industries",
    "as_of": "2026-12-09",
    "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T40205B:Q|93|Imports of goods and services",
-   "as_of": "2026-12-09",
-   "n": 319
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50809A:Q|18|Retail trade",
-   "as_of": "2026-12-09",
-   "n": 204
   },
   {
    "source": "ids0182",
-   "series": "exports|Census-based|SA|21300",
+   "series": "imports|BP-based|SA|NMGLD",
    "as_of": "2026-12-09",
    "n": 334
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U50705BM3:M|6|Wholesale trade industries",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50806B:Q|10|Retail trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U001B:M|1|Manufacturing and trade industries",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50806B:Q|22|Merchant wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
   },
   {
    "source": "ids0182",
@@ -11277,99 +11421,9 @@
   },
   {
    "source": "ids0182",
-   "series": "imports|Census-based|SA|21320",
+   "series": "imports|Census-based|SA|22000",
    "as_of": "2026-12-09",
    "n": 334
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U20404:M|160|Imputed rental of owner-occupied nonfarm housing (21)",
-   "as_of": "2026-12-09",
-   "n": 814
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U001BC:M|51|Retail trade",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U001BC:M|1|Manufacturing and trade industries",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50805B:Q|10|Retail trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T70203B:Q|45|Sales of imported new autos",
-   "as_of": "2026-12-09",
-   "n": 319
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T70203B:Q|28|Imports",
-   "as_of": "2026-12-09",
-   "n": 239
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U50405:Q|46|Improvements",
-   "as_of": "2026-12-09",
-   "n": 271
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T40205B:Q|191|Imports of capital goods less selected parts",
-   "as_of": "2026-12-09",
-   "n": 111
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U50706BM:M|6|Wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U002BUI:M|1|Manufacturing and trade industries",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50805B:Q|24|Nonmerchant wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U001BC:M|28|Merchant wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea_trade",
-   "series": "BOPGIMP",
-   "as_of": "2026-12-09",
-   "n": 418
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50809B:Q|10|Retail trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50809B:Q|24|Nonmerchant wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
   },
   {
    "source": "ids0182",
@@ -11379,37 +11433,43 @@
   },
   {
    "source": "bea",
-   "series": "NIPA:T70205B:Q|28|Imports",
-   "as_of": "2026-12-09",
-   "n": 239
-  },
-  {
-   "source": "bea",
    "series": "NIPA:T50809B:Q|7|Wholesale trade",
    "as_of": "2026-12-09",
    "n": 120
   },
   {
-   "source": "bea",
-   "series": "NIPA:T40205B:Q|190|Imports of nonpetroleum goods",
-   "as_of": "2026-12-09",
-   "n": 239
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U20405:M|266|Other imputed commissions",
-   "as_of": "2026-12-09",
-   "n": 358
-  },
-  {
    "source": "ids0182",
-   "series": "imports|Census-based|SA|22220",
+   "series": "exports|Census-based|SA|22010",
    "as_of": "2026-12-09",
    "n": 334
   },
   {
+   "source": "bea_trade",
+   "series": "BOPGIMP",
+   "as_of": "2026-12-09",
+   "n": 418
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U001B:M|51|Retail trade",
+   "as_of": "2026-12-09",
+   "n": 357
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T10105:Q|19|Imports of goods and services",
+   "as_of": "2026-12-09",
+   "n": 319
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50805B:Q|10|Retail trade",
+   "as_of": "2026-12-09",
+   "n": 120
+  },
+  {
    "source": "ids0182",
-   "series": "exports|Census-based|SA|21100",
+   "series": "imports|Census-based|SA|21320",
    "as_of": "2026-12-09",
    "n": 334
   },
@@ -11420,84 +11480,6 @@
    "n": 319
   },
   {
-   "source": "ids0182",
-   "series": "imports|Census-based|SA|22000",
-   "as_of": "2026-12-09",
-   "n": 334
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U001B:M|51|Retail trade",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U002BUI:M|51|Retail trade industries",
-   "as_of": "2026-12-09",
-   "n": 357
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U20404:M|266|Other imputed commissions",
-   "as_of": "2026-12-09",
-   "n": 358
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50806B:Q|25|Nonmerchant wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "ids0182",
-   "series": "imports|Census-based|SA|21300",
-   "as_of": "2026-12-09",
-   "n": 334
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U70205S:M|18|14,000 lbs. GVW and under, imports",
-   "as_of": "2026-12-09",
-   "n": 610
-  },
-  {
-   "source": "ids0182",
-   "series": "imports|Census-based|SA|2",
-   "as_of": "2026-12-09",
-   "n": 334
-  },
-  {
-   "source": "ids0182",
-   "series": "exports|Census-based|SA|22000",
-   "as_of": "2026-12-09",
-   "n": 334
-  },
-  {
-   "source": "ids0182",
-   "series": "imports|Census-based|SA|21100",
-   "as_of": "2026-12-09",
-   "n": 334
-  },
-  {
-   "source": "bea_trade",
-   "series": "BOPSEXP",
-   "as_of": "2026-12-09",
-   "n": 418
-  },
-  {
-   "source": "ids0182",
-   "series": "imports|Census-based|SA|21301",
-   "as_of": "2026-12-09",
-   "n": 334
-  },
-  {
-   "source": "bea",
-   "series": "NIUnderlyingDetail:U70205S:M|32|Plus: Canadian imports",
-   "as_of": "2026-12-09",
-   "n": 717
-  },
-  {
    "source": "bea_trade",
    "series": "BOPGEXP",
    "as_of": "2026-12-09",
@@ -11505,27 +11487,51 @@
   },
   {
    "source": "ids0182",
-   "series": "imports|BP-based|SA|NMGLD",
+   "series": "imports|Census-based|SA|22220",
    "as_of": "2026-12-09",
    "n": 334
   },
   {
    "source": "bea",
-   "series": "NIPA:T50806B:Q|7|Wholesale trade",
+   "series": "NIPA:T70203B:Q|28|Imports",
    "as_of": "2026-12-09",
-   "n": 120
+   "n": 239
   },
   {
    "source": "bea",
-   "series": "NIPA:T10103:Q|19|Imports of goods and services",
+   "series": "NIUnderlyingDetail:U70205S:M|14|14,000 lbs. GVW and under, imports",
+   "as_of": "2026-12-09",
+   "n": 610
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T40205B:Q|93|Imports of goods and services",
    "as_of": "2026-12-09",
    "n": 319
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T50809B:Q|10|Retail trade",
+   "as_of": "2026-12-09",
+   "n": 120
   },
   {
    "source": "bea",
    "series": "NIPA:T70205B:Q|45|Sales of imported new autos",
    "as_of": "2026-12-09",
    "n": 319
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U001BC:M|51|Retail trade",
+   "as_of": "2026-12-09",
+   "n": 357
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U50706BM:M|6|Wholesale trade",
+   "as_of": "2026-12-09",
+   "n": 357
   },
   {
    "source": "ids0182",
@@ -11535,15 +11541,51 @@
   },
   {
    "source": "bea",
-   "series": "NIUnderlyingDetail:U20404:M|139|Cosmetic / perfumes / bath / nail preparations and implements",
+   "series": "NIPA:T50809A:Q|18|Retail trade",
    "as_of": "2026-12-09",
-   "n": 814
+   "n": 204
   },
   {
-   "source": "bea_trade",
-   "series": "BOPSIMP",
+   "source": "ids0182",
+   "series": "imports|Census-based|SA|21100",
    "as_of": "2026-12-09",
-   "n": 418
+   "n": 334
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T40205B:Q|190|Imports of nonpetroleum goods",
+   "as_of": "2026-12-09",
+   "n": 239
+  },
+  {
+   "source": "ids0182",
+   "series": "exports|Census-based|SA|22000",
+   "as_of": "2026-12-09",
+   "n": 334
+  },
+  {
+   "source": "bea",
+   "series": "NIPA:T40205B:Q|191|Imports of capital goods less selected parts",
+   "as_of": "2026-12-09",
+   "n": 111
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U50706BM:M|15|Retail trade",
+   "as_of": "2026-12-09",
+   "n": 357
+  },
+  {
+   "source": "bea",
+   "series": "NIUnderlyingDetail:U70205S:M|18|14,000 lbs. GVW and under, imports",
+   "as_of": "2026-12-09",
+   "n": 610
+  },
+  {
+   "source": "ids0182",
+   "series": "exports|Census-based|SA|21300",
+   "as_of": "2026-12-09",
+   "n": 334
   },
   {
    "source": "ids0182",
@@ -11553,75 +11595,33 @@
   },
   {
    "source": "bea",
-   "series": "NIUnderlyingDetail:U20405:M|139|Cosmetic / perfumes / bath / nail preparations and implements",
-   "as_of": "2026-12-09",
-   "n": 814
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50806B:Q|21|Wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50805B:Q|21|Merchant wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "ids0182",
-   "series": "exports|Census-based|SA|22220",
-   "as_of": "2026-12-09",
-   "n": 334
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50805B:Q|7|Wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "ids0182",
-   "series": "exports|BP-based|SA|NMGLD",
-   "as_of": "2026-12-09",
-   "n": 334
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T50809B:Q|21|Merchant wholesale trade",
-   "as_of": "2026-12-09",
-   "n": 120
-  },
-  {
-   "source": "bea",
-   "series": "NIPA:T10105:Q|19|Imports of goods and services",
+   "series": "NIPA:T10103:Q|19|Imports of goods and services",
    "as_of": "2026-12-09",
    "n": 319
   },
   {
    "source": "bea",
-   "series": "NIPA:T50809A:Q|9|Wholesale trade",
+   "series": "NIPA:T70203B:Q|45|Sales of imported new autos",
    "as_of": "2026-12-09",
-   "n": 204
+   "n": 319
+  },
+  {
+   "source": "ids0182",
+   "series": "imports|Census-based|SA|22010",
+   "as_of": "2026-12-08",
+   "n": 334
+  },
+  {
+   "source": "ids0182",
+   "series": "imports|Census-based|SA|22000",
+   "as_of": "2026-12-08",
+   "n": 334
   },
   {
    "source": "bea",
-   "series": "NIPA:T40205B:Q|191|Imports of capital goods less selected parts",
+   "series": "NIPA:T50805B:Q|21|Merchant wholesale trade",
    "as_of": "2026-12-08",
-   "n": 111
-  },
-  {
-   "source": "ids0182",
-   "series": "exports|Census-based|SA|3",
-   "as_of": "2026-12-08",
-   "n": 334
-  },
-  {
-   "source": "ids0182",
-   "series": "exports|Census-based|SA|5",
-   "as_of": "2026-12-08",
-   "n": 334
+   "n": 120
   }
  ]
 }
