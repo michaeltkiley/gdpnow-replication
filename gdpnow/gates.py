@@ -9,6 +9,8 @@ compares a day only with days that had the same gates open.
 Rule for new code: an input read inside an `if` on the calendar or on data availability needs a gate, or the first day the
 condition flips will be held by the freshness check.
 """
+import os
+
 import pandas as pd
 
 from . import store
@@ -18,6 +20,8 @@ TABLE = 'input_gates'
 
 def gate(con, asof, name, is_open, detail=''):
     """Record whether the gate `name` is open on `asof` and return it as a bool (use it as the condition of the read)."""
+    if os.environ.get('GDPNOW_OVERRIDE'):       # release-effect runs (stage 11) read mixed vintages: their gates are not the day's
+        return bool(is_open)
     df = pd.DataFrame({'as_of': [str(asof)], 'name': [name], 'is_open': [bool(is_open)], 'detail': [detail]})
     store.replace_rows(con, TABLE, df, {'as_of': str(asof), 'name': name})
     return bool(is_open)

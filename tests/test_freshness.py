@@ -3,8 +3,10 @@
 Each class below is a failure the daily run really had (or could not tell apart from one); `Cycle` replays two years of release
 calendar and asserts the check never holds a day that has no real problem.
 """
+import os
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import duckdb
@@ -151,6 +153,19 @@ class Gates(Base):
         gates.gate(self.con, '2026-11-05', 'other', True)
         gates.gate(self.con, '2026-11-05', 'aei_window', True)               # re-run of the same day replaces
         self.assertEqual(gates.regime(self.con, '2026-11-05'), 'aei_window=open,other=open')
+
+    def test_release_effect_runs_do_not_write_the_shared_store(self):
+        """Stage 11 rebuilds the day with mixed vintages (GDPNOW_OVERRIDE). Their gates and pulls must not replace the day's own,
+        or the freshness check compares a baseline made of their noise (a closed day holding the aei pulls of an open sub-build)."""
+        gates.gate(self.con, '2026-12-08', 'aei_window', False)
+        s = pd.Series([1.0, 2.0], index=pd.to_datetime(['2026-08-31', '2026-09-30']))
+        with mock.patch.dict(os.environ, {'GDPNOW_OVERRIDE': 'x.json'}):
+            self.assertTrue(gates.gate(self.con, '2026-12-08', 'aei_window', True))     # still answers
+            P._archive(self.con, 'aei', 'exports|Total', '2026-12-08', s)
+        self.assertEqual(gates.regime(self.con, '2026-12-08'), 'aei_window=closed')
+        self.assertEqual(self.con.execute("SELECT count(*) FROM raw_pulls WHERE source = 'aei'").fetchall()[0][0], 0)
+        P._archive(self.con, 'aei', 'exports|Total', '2026-12-08', s)                   # outside an override it writes
+        self.assertEqual(self.con.execute("SELECT count(*) FROM raw_pulls WHERE source = 'aei'").fetchall()[0][0], 2)
 
 
 class Fetch(unittest.TestCase):
