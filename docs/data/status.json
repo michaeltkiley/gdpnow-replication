@@ -1,10 +1,7 @@
 {
  "asof": "2026-12-15",
- "ok": true,
- "message": "ok",
- "started": "2026-12-15T14:15:21+00:00",
- "finished": "2026-12-15T14:40:28+00:00",
- "warnings": [
-  "input relearned: 26 series read in an earlier run under other gates or code are not read today (gates today: aei_window=closed); baseline relearned"
- ]
+ "ok": false,
+ "message": "run failed: probe request failed (BULK_HEAD https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt): HTTP Error 403: Forbidden",
+ "started": "2026-12-15T17:04:46+00:00",
+ "finished": "2026-12-15T17:04:47+00:00"
 }
