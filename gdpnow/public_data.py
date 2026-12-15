@@ -208,6 +208,19 @@ def strip_realtime(url):
     return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(q)))
 
 
+def _replay_head(url):
+    if '/pub/time.series/' in url:
+        from . import bls_flat
+        return head_digest(*bls_flat.head(url.split('/pub/time.series/', 1)[1]))
+    if 'federalreserve.gov/releases/g17/' in url:
+        from . import fed_g17
+        return head_digest(*fed_g17.head(url.rsplit('/', 1)[1]))
+    if 'apps.bea.gov/national/Release/TXT/' in url:
+        from . import bea_bulk
+        return head_digest(*bea_bulk.head(url.rsplit('/', 1)[1]))
+    return head_digest(*head(url))
+
+
 def replay(kind, url, body):
     """Fetch a logged request again (no recording); returns the digest of the response."""
     if kind == 'GET_JSON':
@@ -221,16 +234,13 @@ def replay(kind, url, body):
                     raise
                 time.sleep(5 * (k + 1))
     if kind in ('BLS_HEAD', 'BULK_HEAD'):          # BLS_HEAD: requests logged by the previous version
-        if '/pub/time.series/' in url:
-            from . import bls_flat
-            return head_digest(*bls_flat.head(url.split('/pub/time.series/', 1)[1]))
-        if 'federalreserve.gov/releases/g17/' in url:
-            from . import fed_g17
-            return head_digest(*fed_g17.head(url.rsplit('/', 1)[1]))
-        if 'apps.bea.gov/national/Release/TXT/' in url:
-            from . import bea_bulk
-            return head_digest(*bea_bulk.head(url.rsplit('/', 1)[1]))
-        return head_digest(*head(url))
+        for k in range(4):                         # bea.gov/bls.gov/federalreserve.gov answer an occasional transient 403/5xx to a runner IP
+            try:
+                return _replay_head(url)
+            except Exception:
+                if k == 3:
+                    raise
+                time.sleep(10 * (k + 1))
     if kind == 'CENSUS_ZIP':
         from . import census_bulk
         return census_bulk.digest(url.split('programCode=', 1)[1])
