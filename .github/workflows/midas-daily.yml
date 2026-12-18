@@ -35,6 +35,7 @@ jobs:
       - name: MIDAS run
         env:
           MIDAS_DATA: ${{ runner.temp }}/midas
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           cd midas
           if [ -n "${{ inputs.date }}" ]; then python live.py ${{ inputs.date }} ${{ inputs.date }}; else python live.py; fi
