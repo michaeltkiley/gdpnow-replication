@@ -1,8 +1,10 @@
 {
- "asof": "2026-12-17",
+ "asof": "2026-12-18",
  "ok": true,
- "message": "no new data: nowcast unchanged",
- "started": "2026-12-18T02:46:18+00:00",
- "finished": "2026-12-18T02:46:42+00:00",
- "unchanged": true
+ "message": "ok",
+ "started": "2026-12-18T22:14:46+00:00",
+ "finished": "2026-12-18T23:08:05+00:00",
+ "warnings": [
+  "input relearned: 26 series read in an earlier run under other gates or code are not read today (gates today: aei_window=closed); baseline relearned"
+ ]
 }
