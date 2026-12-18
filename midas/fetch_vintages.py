@@ -7,18 +7,24 @@ ALFRED = 'https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={id}&vintage_da
 FRED = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}&cosd={c}'
 
 
-def get(url, tries=6):
+UA = {'User-Agent': 'Mozilla/5.0 (gdpnow-replication)'}   # FRED's Akamai front end can refuse the bare Python-urllib agent
+
+
+def get(url, tries=8):
+    err = None
     for i in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None                      # no vintage that early (ICSA < 2009, NFCI < 2011)
-            time.sleep(1.5 * (i + 1))
+            err = f'HTTP {e.code}'
         except Exception as e:
-            time.sleep(1.5 * (i + 1))
-    raise RuntimeError(url)
+            err = f'{type(e).__name__}: {e}'
+        print(f'try {i + 1}/{tries} failed ({err}): {url}', file=sys.stderr, flush=True)
+        time.sleep(min(5 * 2 ** i, 60))          # ~4.5 min in all, so a brief FRED outage does not fail the run
+    raise RuntimeError(f'{url} ({err})')
 
 
 def job(sid, d):
