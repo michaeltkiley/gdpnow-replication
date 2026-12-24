@@ -38,6 +38,12 @@ class SummaryTest(unittest.TestCase):
         self.assertEqual(first, carried)
         self.assertNotEqual(first, moved)
 
+    def test_last_full_year(self):
+        levels = {'2024Q4': 100.0, '2025Q4': 102.0, '2026Q3': 104.0}
+        year, growth = summary.last_full_year(levels)
+        self.assertEqual(year, 2025)
+        self.assertAlmostEqual(growth, 2.0)
+
 
 if __name__ == '__main__':
     unittest.main()
