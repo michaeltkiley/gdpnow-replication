@@ -49,6 +49,14 @@ def q4q4(levels, nowcast, quarter):
     return 100 * (q3 * (1 + nowcast / 100) ** 0.25 / base - 1)
 
 
+def last_full_year(levels):
+    """(year, Q4/Q4 growth) for the latest year whose fourth quarter BEA has published, or None."""
+    for year in sorted({int(q[:4]) for q in levels if q.endswith('Q4')}, reverse=True):
+        if f'{year - 1}Q4' in levels:
+            return year, 100 * (levels[f'{year}Q4'] / levels[f'{year - 1}Q4'] - 1)
+    return None
+
+
 def build(asof, out=OUT, levels=None):
     rec = json.loads((out / 'runs' / f'{asof}.json').read_text())
     reference = quarter_of(rec['last_actual_quarter'])
@@ -75,6 +83,12 @@ def build(asof, out=OUT, levels=None):
             growth = 100 * ((levels[reference] / levels[before[reference]]) ** 4 - 1)
             measures.append(measure('gdp_published', 'Real GDP growth, latest published quarter', growth, reference,
                                     'official', asof, fingerprint(reference, growth)))
+        done = last_full_year(levels)
+        if done:
+            year, growth = done
+            entry = measure('gdp_q4q4_published', 'Real GDP growth, Q4/Q4 published', growth, f'{year}Q4', 'official', asof,
+                            fingerprint(year, growth))
+            measures.append({**entry, 'unit': 'percent_q4q4'})
         year = q4q4(levels, rec['nowcast']['gdp'], rec['quarter'])
         if year is not None:
             entry = measure('gdp_q4q4_nowcast', 'Real GDP growth, Q4/Q4 nowcast', year, rec['quarter'], 'model', asof,
