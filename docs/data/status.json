@@ -1,7 +1,10 @@
 {
  "asof": "2026-12-24",
- "ok": false,
- "message": "run failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/gdpnow-replication/gdpnow-replication/scripts/10_decompose.py', '--asof', '2026-12-24', '--force']' returned non-zero exit status 1.",
- "started": "2026-12-24T18:40:52+00:00",
- "finished": "2026-12-24T18:51:26+00:00"
+ "ok": true,
+ "message": "ok",
+ "started": "2026-12-24T18:57:26+00:00",
+ "finished": "2026-12-24T19:20:11+00:00",
+ "warnings": [
+  "input relearned: 26 series read in an earlier run under other gates or code are not read today (gates today: aei_window=closed); baseline relearned"
+ ]
 }
