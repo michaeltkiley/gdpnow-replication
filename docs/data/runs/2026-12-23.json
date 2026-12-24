@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-23",
- "run_started": "2026-12-23T23:20:20+00:00",
+ "run_started": "2026-12-24T03:43:44+00:00",
  "quarter": "2026Q4",
  "last_actual_quarter": "2026-09-30",
  "nowcast": {
@@ -123,5 +123,8 @@
   "l1_minus_gdpnow": -1.581142017426096e-06,
   "workbook_vintage": "20261223"
  },
- "code_hash": "cdfc66914ccc4051"
+ "code_hash": "cdfc66914ccc4051",
+ "unchanged": {
+  "since": "2026-12-23"
+ }
 }
