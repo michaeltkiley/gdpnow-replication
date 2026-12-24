@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tracker": "gdpnow-replication",
- "run_time": "2026-12-24T18:57:26+00:00",
+ "run_time": "2026-12-24T20:10:18+00:00",
  "status": "ok",
  "code_version": "cdfc66914ccc4051",
  "measures": [
@@ -53,6 +53,18 @@
    "target_period": "2026Q3",
    "data_through": "2026-12-24",
    "inputs_id": "c58c5c0d02ad8999",
+   "source": "official",
+   "provenance": "as_published"
+  },
+  {
+   "id": "gdp_q4q4_published",
+   "label": "Real GDP growth, Q4/Q4 published",
+   "value": 2.0460406520513175,
+   "unit": "percent_q4q4",
+   "reference_period": "2026Q3",
+   "target_period": "2025Q4",
+   "data_through": "2026-12-24",
+   "inputs_id": "efb85be24a08d427",
    "source": "official",
    "provenance": "as_published"
   },
