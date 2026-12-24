@@ -234,6 +234,10 @@ def main():
         write(False, 'held for review: ' + '; '.join(problems), held=True, **({'warnings': notes} if notes else {}))
         print('HELD:', problems)
         sys.exit(3)
+    try:                                          # the website's summary record; never blocks publishing the nowcast
+        sh('15_summary.py', '--asof', asof)
+    except Exception as e:
+        notes = [*notes, f'summary.json not written: {e}']
     write(True, 'no new data: nowcast unchanged' if unchanged else 'ok', **({'unchanged': True} if unchanged else {}), **({'next_failed': next_err} if next_err else {}), **({'warnings': notes} if notes else {}))
     print(f'\ndaily run {asof}: ok')
 
