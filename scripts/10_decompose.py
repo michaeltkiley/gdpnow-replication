@@ -17,6 +17,14 @@ from gdpnow.config import ROOT
 OUT = ROOT / 'docs' / 'data'
 
 
+def previous_estimated(hist, asof, quarter, stored):
+    """Latest earlier as-of date of the same quarter whose estimates are still in the store, or None. The history's `unchanged`
+    flag cannot be used for this: a second run on the same day with no new data carries the day forward and sets it, hiding that
+    the day was estimated; the comparison then reached back to a run the store had already dropped."""
+    days = hist[(hist['asof'] < asof) & (hist['quarter'] == quarter)]['asof']
+    return max((d for d in days if f'L3_{d.replace("-", "")}' in stored), default=None)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--asof', required=True)
@@ -32,14 +40,12 @@ def main():
     if cur.empty:
         sys.exit(f'{a.asof} not in history.csv: run stage 09 first')
     q = cur['quarter'].iloc[0]
-    # The previous run is the latest earlier one of the same quarter that was actually estimated: a day with no new data is carried forward (flagged
-    # `unchanged`) and has no estimates to compare with.
-    earlier = hist[(hist['asof'] < a.asof) & (hist['quarter'] == q) & (hist['unchanged'].astype(str).str.lower() != 'true')]
-    prev = a.prev or (earlier['asof'].max() if len(earlier) else None)
-    if not prev or pd.isna(prev):
-        print(f'{a.asof}: first run of {q}, nothing to compare with')
-        return
     con = store.connect()
+    stored = {r[0] for r in con.execute('SELECT DISTINCT run_id FROM nowcast_aggregates').fetchall()}
+    prev = a.prev or previous_estimated(hist, a.asof, q, stored)
+    if not prev:
+        print(f'{a.asof}: no earlier estimate of {q} to compare with')
+        return
     r0, r1 = decompose.load(con, f'L3_{prev.replace("-", "")}'), decompose.load(con, f'L3_{a.asof.replace("-", "")}')
     res = decompose.component_effects(r0, r1)
     ch = releases.changes(con, prev, a.asof)
