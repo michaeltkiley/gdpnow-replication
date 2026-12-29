@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tracker": "gdpnow-replication",
- "run_time": "2026-12-29T05:43:08+00:00",
+ "run_time": "2026-12-29T23:49:18+00:00",
  "status": "ok",
  "code_version": "371c6b26a6f95d66",
  "measures": [
@@ -12,7 +12,7 @@
    "unit": "percent_saar",
    "reference_period": "2026Q3",
    "target_period": "2026Q4",
-   "data_through": "2026-12-28",
+   "data_through": "2026-12-29",
    "inputs_id": "86afaf8855ada0b9",
    "source": "model",
    "provenance": "as_published",
@@ -51,7 +51,7 @@
    "unit": "percent_saar",
    "reference_period": "2026Q3",
    "target_period": "2026Q3",
-   "data_through": "2026-12-28",
+   "data_through": "2026-12-29",
    "inputs_id": "c58c5c0d02ad8999",
    "source": "official",
    "provenance": "as_published"
@@ -63,7 +63,7 @@
    "unit": "percent_q4q4",
    "reference_period": "2026Q3",
    "target_period": "2025Q4",
-   "data_through": "2026-12-28",
+   "data_through": "2026-12-29",
    "inputs_id": "efb85be24a08d427",
    "source": "official",
    "provenance": "as_published"
@@ -75,7 +75,7 @@
    "unit": "percent_q4q4",
    "reference_period": "2026Q3",
    "target_period": "2026Q4",
-   "data_through": "2026-12-28",
+   "data_through": "2026-12-29",
    "inputs_id": "19ed850b68b10e73",
    "source": "model",
    "provenance": "as_published"
