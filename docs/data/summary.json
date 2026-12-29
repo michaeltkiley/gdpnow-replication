@@ -1,35 +1,35 @@
 {
  "schema": 1,
  "tracker": "gdpnow-replication",
- "run_time": "2026-12-26T03:25:03+00:00",
+ "run_time": "2026-12-29T05:43:08+00:00",
  "status": "ok",
- "code_version": "cdfc66914ccc4051",
+ "code_version": "371c6b26a6f95d66",
  "measures": [
   {
    "id": "gdp_nowcast",
    "label": "Real GDP growth, replication",
-   "value": 0.4521775332468225,
+   "value": -0.5874727440565719,
    "unit": "percent_saar",
    "reference_period": "2026Q3",
    "target_period": "2026Q4",
-   "data_through": "2026-12-24",
-   "inputs_id": "37747ca7b7e3721a",
+   "data_through": "2026-12-28",
+   "inputs_id": "86afaf8855ada0b9",
    "source": "model",
    "provenance": "as_published",
    "components": {
-    "CTG": 0.4616350620419747,
-    "CS": 0.7232615043594118,
-    "FNE": 1.1843097988258187,
-    "FNP": 0.44324381408144503,
-    "FNS": 0.15962517659248726,
-    "FR": -0.467046240600489,
-    "GF": 0.29803452382894297,
-    "GS": 0.04811708166851328,
-    "XM": 0.5953086582022755,
-    "XS": -0.007611766357359882,
-    "MM": -2.885451090091412,
-    "MS": -0.2773012057019223,
-    "V": 0.17605221639704743
+    "CTG": 0.46053734908411076,
+    "CS": 0.7203833349851674,
+    "FNE": 1.3880233480792985,
+    "FNP": 0.4415340326128544,
+    "FNS": 0.15958203956899503,
+    "FR": -0.46500447009989154,
+    "GF": 0.2968237259806927,
+    "GS": 0.04808098652979525,
+    "XM": 0.9449738396504982,
+    "XS": -0.00683285839280858,
+    "MM": -4.293998211523513,
+    "MS": -0.27655695604005837,
+    "V": -0.0050189044917139285
    }
   },
   {
@@ -51,7 +51,7 @@
    "unit": "percent_saar",
    "reference_period": "2026Q3",
    "target_period": "2026Q3",
-   "data_through": "2026-12-24",
+   "data_through": "2026-12-28",
    "inputs_id": "c58c5c0d02ad8999",
    "source": "official",
    "provenance": "as_published"
@@ -63,7 +63,7 @@
    "unit": "percent_q4q4",
    "reference_period": "2026Q3",
    "target_period": "2025Q4",
-   "data_through": "2026-12-24",
+   "data_through": "2026-12-28",
    "inputs_id": "efb85be24a08d427",
    "source": "official",
    "provenance": "as_published"
@@ -71,12 +71,12 @@
   {
    "id": "gdp_q4q4_nowcast",
    "label": "Real GDP growth, Q4/Q4 nowcast",
-   "value": 2.3448835625092146,
+   "value": 2.0790397434355956,
    "unit": "percent_q4q4",
    "reference_period": "2026Q3",
    "target_period": "2026Q4",
-   "data_through": "2026-12-24",
-   "inputs_id": "b4cd847d8f845fce",
+   "data_through": "2026-12-28",
+   "inputs_id": "19ed850b68b10e73",
    "source": "model",
    "provenance": "as_published"
   }
