@@ -1,8 +1,8 @@
 {
- "asof": "2026-12-24",
- "ok": true,
- "message": "no new data: nowcast unchanged",
- "started": "2026-12-26T03:25:03+00:00",
- "finished": "2026-12-26T03:29:12+00:00",
- "unchanged": true
+ "asof": "2026-12-28",
+ "ok": false,
+ "message": "held for review: nowcast moved -1.04 pp since 2026-12-24 (> 1.0)",
+ "started": "2026-12-29T02:01:04+00:00",
+ "finished": "2026-12-29T02:33:45+00:00",
+ "held": true
 }
