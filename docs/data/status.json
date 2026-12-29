@@ -2,7 +2,7 @@
  "asof": "2026-12-28",
  "ok": false,
  "message": "held for review: nowcast moved -1.04 pp since 2026-12-24 (> 1.0)",
- "started": "2026-12-29T02:01:04+00:00",
- "finished": "2026-12-29T02:33:45+00:00",
+ "started": "2026-12-29T04:59:46+00:00",
+ "finished": "2026-12-29T05:42:30+00:00",
  "held": true
 }
