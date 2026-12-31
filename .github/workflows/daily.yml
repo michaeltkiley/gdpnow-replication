@@ -50,11 +50,16 @@ jobs:
       - name: Restore state (archived pulls, estimates)
         uses: actions/cache/restore@v4
         with:
-          path: |
-            data/gdpnow.duckdb
-            data/bea_trade_last_good.xlsx
+          path: data/gdpnow.duckdb
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: state-
+      # Its own cache: adding it to the state cache's path list changes that cache's version and the saved state is no longer found.
+      - name: Restore the last good BEA trade workbook
+        uses: actions/cache/restore@v4
+        with:
+          path: data/bea_trade_last_good.xlsx
+          key: bea-workbook-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bea-workbook-
       - name: Daily run
         id: run
         continue-on-error: true
@@ -69,10 +74,14 @@ jobs:
         uses: actions/cache/save@v4
         if: always()
         with:
-          path: |
-            data/gdpnow.duckdb
-            data/bea_trade_last_good.xlsx
+          path: data/gdpnow.duckdb
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Save the last good BEA trade workbook
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/bea_trade_last_good.xlsx
+          key: bea-workbook-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Commit results
         run: |
           git config user.name 'github-actions'
