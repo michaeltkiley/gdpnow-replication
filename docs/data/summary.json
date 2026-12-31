@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "tracker": "gdpnow-replication",
- "run_time": "2026-12-31T03:54:34+00:00",
+ "run_time": "2026-12-31T04:51:41+00:00",
  "status": "ok",
- "code_version": "7790ee976569ea4f",
+ "code_version": "cb149e68fab42bbf",
  "measures": [
   {
    "id": "gdp_nowcast",
@@ -13,7 +13,7 @@
    "reference_period": "2026Q3",
    "target_period": "2026Q4",
    "data_through": "2026-12-30",
-   "inputs_id": "8f91c4b90a63f353",
+   "inputs_id": "3924d769d7866a96",
    "source": "model",
    "provenance": "as_published",
    "components": {

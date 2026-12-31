@@ -1,7 +1,7 @@
 {
  "asof": "2026-12-30",
- "ok": false,
- "message": "run failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/gdpnow-replication/gdpnow-replication/scripts/11_release_effects.py', '--asof', '2026-12-30', '--last-price-month', '2026-11', '--force']' returned non-zero exit status 1.",
- "started": "2026-12-31T04:27:56+00:00",
- "finished": "2026-12-31T04:41:38+00:00"
+ "ok": true,
+ "message": "ok",
+ "started": "2026-12-31T04:51:41+00:00",
+ "finished": "2026-12-31T05:04:42+00:00"
 }
