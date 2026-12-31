@@ -50,7 +50,9 @@ jobs:
       - name: Restore state (archived pulls, estimates)
         uses: actions/cache/restore@v4
         with:
-          path: data/gdpnow.duckdb
+          path: |
+            data/gdpnow.duckdb
+            data/bea_trade_last_good.xlsx
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: state-
       - name: Daily run
@@ -67,7 +69,9 @@ jobs:
         uses: actions/cache/save@v4
         if: always()
         with:
-          path: data/gdpnow.duckdb
+          path: |
+            data/gdpnow.duckdb
+            data/bea_trade_last_good.xlsx
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Commit results
         run: |
