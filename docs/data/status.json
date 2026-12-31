@@ -1,7 +1,7 @@
 {
  "asof": "2026-12-30",
  "ok": false,
- "message": "run failed: probe request failed (BEA_TRADE ): HTTP Error 404: Not Found",
- "started": "2026-12-30T23:50:51+00:00",
- "finished": "2026-12-30T23:51:16+00:00"
+ "message": "run failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/gdpnow-replication/gdpnow-replication/scripts/02_build_public.py', '--asof', '2026-12-30', '--last-price-month', '2026-11', '--ism', 'public', '--force']' returned non-zero exit status 1.",
+ "started": "2026-12-31T00:00:27+00:00",
+ "finished": "2026-12-31T00:06:29+00:00"
 }
