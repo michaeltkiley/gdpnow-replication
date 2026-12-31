@@ -175,14 +175,29 @@ def get_bytes(url, timeout=120):
     return raw
 
 
+def _bea_get(url, timeout, tries=10):
+    """GET from bea.gov, retrying a 404 as well as the transient errors _fetch retries. On 2026-12-30 bea.gov answered the same file
+    (trad1026-time-series.xlsx, published 2026-12-08) with 404 on about 60% of requests, HEAD and GET alike, and two daily runs
+    failed on it. The attempts are spread over about four minutes: the server caches each answer for 60 seconds."""
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+        except urllib.error.HTTPError as e:
+            if (e.code not in (403, 404, 429) and e.code < 500) or i == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
+            if i == tries - 1:
+                raise
+        time.sleep(min(10 * (i + 1), 40))
+
+
 def bea_trade_xlsx():
     """The BEA trade-release time-series workbook (its file name carries the release month, so the link is read off
     the release page each time)."""
     import re
-    page = urllib.request.urlopen(urllib.request.Request(
-        'https://www.bea.gov/data/intl-trade-investment/international-trade-goods-and-services', headers=UA), timeout=120).read().decode()
+    page = _bea_get('https://www.bea.gov/data/intl-trade-investment/international-trade-goods-and-services', 120).decode()
     link = re.search(r'href="([^"]*trad\d{4}-time-series\.xlsx)"', page).group(1)
-    raw = urllib.request.urlopen(urllib.request.Request('https://www.bea.gov' + link, headers=UA), timeout=300).read()
+    raw = _bea_get('https://www.bea.gov' + link, 300)
     _record('BEA_TRADE', '', None, digest_bytes(raw))
     return raw
 
