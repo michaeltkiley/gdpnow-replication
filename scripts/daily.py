@@ -225,6 +225,8 @@ def main():
     except Exception as e:                       # includes failed stages (CalledProcessError)
         write(False, f'run failed: {e}')
         raise
+    from gdpnow import public_data as _P
+    notes = [*notes, *_P.FALLBACK_NOTES]
     if problems:
         try:
             from gdpnow import hold_diag

@@ -191,13 +191,45 @@ def _bea_get(url, timeout, tries=10):
         time.sleep(min(10 * (i + 1), 40))
 
 
-def bea_trade_xlsx():
+BEA_LAST_GOOD = os.path.join('data', 'bea_trade_last_good.xlsx')   # the last workbook downloaded in full; kept in the workflow's state cache
+BEA_STALE_DAYS = 45                    # a copy older than this is not used: it would miss more than one release
+FALLBACK_NOTES = []                    # warnings for the day's status.json (the daily run publishes them)
+
+
+class BeaTradeUnreachable(RuntimeError):
+    """The BEA trade workbook could not be downloaded (after the retries of _bea_get) and no recent copy exists."""
+
+
+def bea_trade_xlsx(allow_stale=True):
     """The BEA trade-release time-series workbook (its file name carries the release month, so the link is read off
-    the release page each time)."""
+    the release page each time). Every full download is kept as BEA_LAST_GOOD. If bea.gov cannot be reached after the retries
+    (it answered a published file with 404 on most requests on 2026-12-30), the copy from the last good download is used, if
+    it is under BEA_STALE_DAYS old, and the day publishes a warning: the trade and travel inputs may then be one release
+    behind. The daily probe passes allow_stale=False: an unreachable file reads as a change there (it forces a build), never as
+    "no change". With no usable copy the error is raised."""
     import re
-    page = _bea_get('https://www.bea.gov/data/intl-trade-investment/international-trade-goods-and-services', 120).decode()
-    link = re.search(r'href="([^"]*trad\d{4}-time-series\.xlsx)"', page).group(1)
-    raw = _bea_get('https://www.bea.gov' + link, 300)
+    try:
+        page = _bea_get('https://www.bea.gov/data/intl-trade-investment/international-trade-goods-and-services', 120).decode()
+        link = re.search(r'href="([^"]*trad\d{4}-time-series\.xlsx)"', page).group(1)
+        raw = _bea_get('https://www.bea.gov' + link, 300)
+    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead, AttributeError) as e:
+        why = f'{type(e).__name__}: {e}'
+        if not allow_stale:
+            raise BeaTradeUnreachable(why) from e
+        if not os.path.exists(BEA_LAST_GOOD):
+            raise
+        age = (time.time() - os.path.getmtime(BEA_LAST_GOOD)) / 86400
+        if age > BEA_STALE_DAYS:
+            raise BeaTradeUnreachable(f'{why}; the saved copy is {age:.0f} days old') from e
+        raw = open(BEA_LAST_GOOD, 'rb').read()
+        FALLBACK_NOTES.append(f'BEA trade workbook unreachable ({why}); used the copy saved {age:.1f} days ago, so goods and '
+                              f'services trade and travel may be one release behind until bea.gov answers again')
+        print('::warning::' + FALLBACK_NOTES[-1])
+    else:
+        os.makedirs(os.path.dirname(BEA_LAST_GOOD), exist_ok=True)
+        tmp = BEA_LAST_GOOD + '.tmp'
+        open(tmp, 'wb').write(raw)
+        os.replace(tmp, BEA_LAST_GOOD)
     _record('BEA_TRADE', '', None, digest_bytes(raw))
     return raw
 
@@ -262,7 +294,9 @@ def replay(kind, url, body):
     if kind == 'BEA_TRADE':
         saved, _REC['asof'] = _REC['asof'], None          # replay is not recorded
         try:
-            return digest_bytes(bea_trade_xlsx())
+            return digest_bytes(bea_trade_xlsx(allow_stale=False))
+        except BeaTradeUnreachable:
+            return 'unreachable'                          # differs from any recorded digest: the day builds (and may use the saved copy)
         finally:
             _REC['asof'] = saved
     raise ValueError(kind)
