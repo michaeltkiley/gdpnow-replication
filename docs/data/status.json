@@ -1,8 +1,7 @@
 {
- "asof": "2026-12-30",
+ "asof": "2026-12-31",
  "ok": true,
- "message": "no new data: nowcast unchanged",
- "started": "2026-12-31T05:13:24+00:00",
- "finished": "2026-12-31T05:13:54+00:00",
- "unchanged": true
+ "message": "ok",
+ "started": "2026-12-31T23:47:27+00:00",
+ "finished": "2027-01-01T00:09:55+00:00"
 }
